@@ -3,362 +3,808 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ashwin Koodathil — Projects, Articles & Learning</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <title>Ashwin Koodathil — AI Engineer | Agentic AI · Voice AI · Applied ML</title>
+  <meta
+    name="description"
+    content="Ashwin Koodathil — AI Engineer and Senior Consultant – Data Scientist with nearly 8 years of experience across agentic orchestration, voice AI, MCP integration, MLOps, forecasting, and optimization."
+  />
+  <meta property="og:title" content="Ashwin Koodathil — AI Engineer" />
+  <meta
+    property="og:description"
+    content="Production AI, agentic orchestration, real-time voice AI, MCP tool integration, MLOps, and mathematical optimization."
+  />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314171c'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='14' font-weight='700'%3EAK%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <header>
-    <div class="header-bg">
-      <div class="hero">
-        <div class="profile-picture">
-          <img src="images/profile_picture.JPG" alt="Ashwin Koodathil" />
-        </div>
+<body class="portfolio">
+  <!-- Top Navigation -->
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">AK</span>
+        <span>Ashwin Koodathil</span>
+        <span class="brand-role">AI Engineer</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#systems">Systems</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="nav-resume-btn" href="ashwin_koodathil_resume.pdf" target="_blank" rel="noopener">
+          Resume PDF
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          id="nav-toggle"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#systems">Systems</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero-section" id="top">
+    <div class="container">
+      <div class="hero-grid">
         <div>
-          <h1>Ashwin Koodathil</h1>
-          <p class="tagline">Data Scientist · Generative AI & LLM-Ops · Optimization | Python · Spark · Polars · Databricks · Azure/GCP</p>
-          <div class="buttons">
-            <a class="btn" href="#projects">Projects</a>
-            <a class="btn" href="#articles">Articles</a>
-            <a class="btn" href="#learning">Learning Notes</a>
-            <a class="btn" href="#certs">Certifications</a>
-            <a class="btn" href="#skills">Tech Stack</a>
-            <a class="btn" href="#contact">Contact</a>
+          <p class="eyebrow">
+            <span>Agentic AI</span>
+            <span class="eyebrow-sep">/</span>
+            <span>Voice AI</span>
+            <span class="eyebrow-sep">/</span>
+            <span>Applied ML</span>
+            <span class="eyebrow-sep">/</span>
+            <span>Bengaluru, India</span>
+          </p>
+
+          <h1 class="hero-title">Ashwin Koodathil</h1>
+          <p class="hero-subtitle">
+            Senior Consultant – Data Scientist | AI Engineering at Thoughtworks
+          </p>
+
+          <p class="hero-summary">
+            AI Engineer with nearly 8 years of experience across production AI, machine learning,
+            and analytics. Specializes in agentic orchestration, multimodal conversational systems,
+            MCP tool integration, and LLM/voice observability—backed by deep foundations in MLOps,
+            time-series forecasting, and mathematical optimization.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="ashwin_koodathil_resume.pdf" download>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Resume
+            </a>
+            <a class="btn btn-secondary" href="#contact">Get in Touch</a>
           </div>
+
+          <div class="hero-socials" aria-label="External profiles">
+            <a class="social-link" href="https://github.com/ashwin951" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              github.com/ashwin951
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/ashwin-koodathil/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+              </svg>
+              LinkedIn
+            </a>
+            <a class="social-link" href="https://medium.com/@ashwinkoodathil" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4.285 7.269a.733.733 0 0 0-.24-.619l-1.77-2.133v-.32h5.498l4.25 9.32 3.736-9.32H21v.319l-1.515 1.451a.45.45 0 0 0-.168.425v10.666a.448.448 0 0 0 .168.425l1.479 1.451v.319h-7.436v-.319l1.529-1.487c.152-.15.152-.195.152-.424V8.401L10.95 19.218h-.575L5.417 8.401v7.249c-.041.305.06.612.275.833l1.991 2.417v.319H2v-.319l1.991-2.417a.971.971 0 0 0 .261-.833V7.269Z"/>
+              </svg>
+              Medium
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-aside">
+          <div class="portrait-frame">
+            <img
+              src="images/profile_picture.JPG"
+              alt="Ashwin Koodathil"
+              width="4032"
+              height="3024"
+            />
+          </div>
+          <div class="portrait-meta">
+            <span>IISER Bhopal · BS–MS Math</span>
+            <span>Since Jan 2019</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Career Impact Strip -->
+      <div class="metric-strip" aria-label="Selected impact metrics">
+        <div class="metric-item">
+          <div class="metric-value">~8 Years</div>
+          <div class="metric-label">Production AI, ML &amp; analytics delivery</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">60% Faster</div>
+          <div class="metric-label">Analysis pipelines via Spark 4.0 &amp; Polars</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">70% → 99%</div>
+          <div class="metric-label">Shelf occupancy via MILP (8h → 20m runtime)</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">−23%</div>
+          <div class="metric-label">False alarms in UK utility leak detection</div>
         </div>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Summary -->
-    <section id="summary" class="section">
-      <h2>Professional Summary</h2>
-      <p class="sub">Lead Data Scientist specialized in MLOps, forecasting & optimization, and NLP/embeddings with 6+ years across CPG and utilities. I ship end-to-end systems in Python, SQL, and PySpark on Databricks/Azure/GCP—covering data pipelines, modeling, evaluation, and LLM-Ops. Currently exploring agentic workflows and generative AI for enterprise use-cases.</p>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="section">
-      <div class="header-action">
-        <h2>Projects</h2>
-        <a href="#skills">see tech stack →</a>
-      </div>
-
-      <div class="grid two">
-        <div class="card">
-          <h3>MLOps Observability Platform</h3>
-          <p class="sub">End-to-end monitoring for model lifecycle, eval workflows, drift & data quality, plus SDK and reusable report templates.</p>
-          <div class="badges">
-            <span class="badge">Databricks</span><span class="badge">Spark 4.0</span><span class="badge">Polars</span><span class="badge">MLflow</span><span class="badge">Python</span>
+  <main class="portfolio-main">
+    <!-- 01 / Selected Production Systems -->
+    <section id="systems" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-heading-group">
+            <span class="section-index">01</span>
+            <h2 class="section-title">Selected Production Systems</h2>
           </div>
+          <p class="section-note">Core architectures built across agentic AI, voice, MLOps, and optimization.</p>
         </div>
 
-        <div class="card">
-          <h3>Retail Forecasting & Shelf Optimization</h3>
-          <p class="sub">Store-level forecasting and planogram optimization combining ML + MILP for practical replenishment decisions.</p>
-          <div class="badges">
-            <span class="badge">PySpark</span><span class="badge">Databricks</span><span class="badge">Azure</span><span class="badge">Gradient Boosting</span><span class="badge">PuLP/Gurobi</span>
-          </div>
-        </div>
+        <div class="systems-grid">
+          <article class="system-card">
+            <div>
+              <div class="system-top">
+                <span class="system-id">SYS-01</span>
+                <span class="system-org is-current">Thoughtworks · Current</span>
+              </div>
+              <h3>Multimodal Agentic Recruitment Platform</h3>
+              <p class="system-desc">
+                Voice, chat, and avatar-assisted workflows spanning a candidate mobile app and
+                recruiter web app. Built sequential and parallel tool orchestration with
+                natural-language-to-GraphQL and downstream REST integration, alongside Cube and
+                MetricFlow semantic layers over PostgreSQL.
+              </p>
+              <p class="system-outcome">
+                Evaluated LLM query generation on AWS Bedrock, tuning accuracy, latency, and inference cost.
+              </p>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Agentic Orchestration</span>
+              <span class="tag">NL-to-GraphQL</span>
+              <span class="tag">AWS Bedrock</span>
+              <span class="tag">Cube / MetricFlow</span>
+              <span class="tag">PostgreSQL</span>
+            </div>
+          </article>
 
-        <div class="card">
-          <h3>Product Embeddings & Substitutability</h3>
-          <p class="sub">Prod2Vec from baskets + attributes; cluster refinement for substitutable item groups and recommendations.</p>
-          <div class="badges">
-            <span class="badge">Word2Vec</span><span class="badge">Gensim</span><span class="badge">PySpark</span><span class="badge">Clustering</span>
-          </div>
-        </div>
+          <article class="system-card">
+            <div>
+              <div class="system-top">
+                <span class="system-id">SYS-02</span>
+                <span class="system-org">Thoughtworks</span>
+              </div>
+              <h3>Consumer Conversational AI, MCP &amp; Speech-to-Speech</h3>
+              <p class="system-desc">
+                Took a consumer AI assistant and its partner skills onboarding platform from
+                inception to production. Engineered MCP onboarding, schema governance, and OAuth 2.0
+                + PKCE security flows, plus LLM-generated skill descriptions and prompts via
+                LangGraph, LangChain, and Google ADK.
+              </p>
+              <p class="system-outcome">
+                Co-developed multilingual speech-to-speech with code-switching, STT/TTS observability, and high-concurrency audio load testing.
+              </p>
+            </div>
+            <div class="tag-row">
+              <span class="tag">MCP</span>
+              <span class="tag">LangGraph</span>
+              <span class="tag">Google ADK</span>
+              <span class="tag">OAuth 2.0 / PKCE</span>
+              <span class="tag">STT / TTS</span>
+            </div>
+          </article>
 
-        <div class="card">
-          <h3>Anomaly & Drift Detection</h3>
-          <p class="sub">Data quality, statistical drift, performance drift diagnostics, and explainability-ready evaluation suites.</p>
-          <div class="badges">
-            <span class="badge">Polars</span><span class="badge">SciPy</span><span class="badge">Evidently</span><span class="badge">LangChain Eval</span>
-          </div>
-        </div>
+          <article class="system-card">
+            <div>
+              <div class="system-top">
+                <span class="system-id">SYS-03</span>
+                <span class="system-org">Tiger Analytics</span>
+              </div>
+              <h3>MLOps Observability &amp; High-Speed Analytics</h3>
+              <p class="system-desc">
+                Led development of a unified MLOps observability platform covering model evaluation,
+                anomaly detection, data quality, and drift monitoring, complete with reusable EDA
+                and evaluation templates and SDK integrations.
+              </p>
+              <p class="system-outcome">
+                Improved analysis performance by 60% through Spark 4.0 integration and migrating Pandas bottlenecks to Polars.
+              </p>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Spark 4.0</span>
+              <span class="tag">Polars</span>
+              <span class="tag">MLOps Observability</span>
+              <span class="tag">Drift Monitoring</span>
+              <span class="tag">Python SDK</span>
+            </div>
+          </article>
 
-        <div class="card">
-          <h3>LLM Agents & RAG Evaluations</h3>
-          <p class="sub">Agent graphs with routing, memory, and tools; LLM-as-judge + code eval; cost/latency and guardrails.</p>
-          <div class="badges">
-            <span class="badge">LangChain</span><span class="badge">Hugging Face</span><span class="badge">OpenAI</span><span class="badge">Vector DB</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Customer Segmentation (Marketing)</h3>
-          <p class="sub">Deployed customer clustering and explainability for targeted marketing in e-commerce & CPG contexts.</p>
-          <div class="badges">
-            <span class="badge">GCP</span><span class="badge">K-Means</span><span class="badge">Hierarchical</span><span class="badge">Explainability</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Water Leak Detection (Utilities)</h3>
-          <p class="sub">Leak alarm modeling pipeline improving signal quality and operational response for a UK utility.</p>
-          <div class="badges">
-            <span class="badge">XGBoost</span><span class="badge">PySpark</span><span class="badge">Python</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Search-Driven Analytics & Chart Recommendation</h3>
-          <p class="sub">Natural-language to Python visualizations and an auto chart-reco engine for faster BI workflows.</p>
-          <div class="badges">
-            <span class="badge">NLP</span><span class="badge">Python</span><span class="badge">Flask</span><span class="badge">Visualization</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Articles -->
-    <section id="articles" class="section">
-      <div class="header-action">
-        <h2>Articles & Writing</h2>
-        <a href="https://medium.com/@ashwinkoodathil" target="_blank" rel="noopener">Medium profile →</a>
-      </div>
-      <div class="grid two">
-        <div class="card">
-          <h3>Let’s Learn LangChain Together — Part 1</h3>
-          <p class="sub">Prompts & memory foundations with practical snippets and patterns.</p>
-          <div class="links">
-            <a target="_blank" rel="noopener" href="https://medium.com/@ashwinkoodathil/lets-learn-langchain-together-part-1-97bfcdf4b28d">Read →</a>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Let’s Learn LangChain Together — Part 2</h3>
-          <p class="sub">Chains, RAG, evaluation, and LCEL updates with examples.</p>
-          <div class="links">
-            <a target="_blank" rel="noopener" href="https://medium.com/@ashwinkoodathil/lets-learn-langchain-together-part-2-chains-rag-and-evaluation-lcel-600a4c3dca1a">Read →</a>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Transformers (Work-in-Progress)</h3>
-          <p class="sub">From “Attention Is All You Need” to GPT — math-first intuition.</p>
-          <div class="links">
-            <a href="learnings/transformers.html">Notes →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Learning Notes -->
-    <section id="learning" class="section">
-      <h2>Learning Notes</h2>
-      <ul class="list-clean">
-        <li><a href="learnings/transformers.html">Transformers: a mathematical approach</a> — derivations, attention, positional encodings.</li>
-      </ul>
-    </section>
-
-    <!-- Certifications -->
-    <section id="certs" class="section">
-      <h2>Certifications</h2>
-      <div class="grid three">
-        <div class="card">
-          <div class="provider-badge coursera">Coursera</div>
-          <h3>Supervised Machine Learning: Regression and Classification</h3>
-          <a target="_blank" rel="noopener" href="https://coursera.org/share/52271ce8af6234c7a784a939ebd575c2">View certificate →</a>
-        </div>
-        <div class="card">
-          <div class="provider-badge coursera">Coursera</div>
-          <h3>Foundations: Data, Data, Everywhere</h3>
-          <a target="_blank" rel="noopener" href="https://coursera.org/share/35136a6b9cce626765e52cb3ea2cf8a5">View certificate →</a>
-        </div>
-        <div class="card">
-          <div class="provider-badge coursera">Coursera</div>
-          <h3>NLP with Classification & Vector Spaces</h3>
-          <a target="_blank" rel="noopener" href="https://coursera.org/share/56055f5ec2417c2e803901790cc8810b">View certificate →</a>
-        </div>
-        <div class="card">
-          <div class="provider-badge coursera">Coursera</div>
-          <h3>Introduction to TensorFlow for AI, ML, and DL</h3>
-          <a target="_blank" rel="noopener" href="https://coursera.org/share/c0fd14d22688a375667a2b282fc646cf">View certificate →</a>
-        </div>
-        <div class="card">
-          <div class="provider-badge coursera">Coursera</div>
-          <h3>Sequence Models</h3>
-          <a target="_blank" rel="noopener" href="https://coursera.org/share/8afdea193b65ce14e5ac9af00a0f7d9b">View certificate →</a>
-        </div>
-        <div class="card">
-          <div class="provider-badge coursera">Coursera</div>
-          <h3>Convolutional Neural Networks</h3>
-          <a target="_blank" rel="noopener" href="https://coursera.org/share/8950fe1e56061ebc07c3532a20a2859f">View certificate →</a>
-        </div>
-        <div class="card">
-          <div class="provider-badge coursera">Coursera</div>
-          <h3>Structuring Machine Learning Projects</h3>
-          <a target="_blank" rel="noopener" href="https://coursera.org/share/51cebffcd993570d37d3678bd8e27c1d">View certificate →</a>
-        </div>
-        <div class="card">
-          <div class="provider-badge coursera">Coursera</div>
-          <h3>Improving Deep Neural Networks</h3>
-          <a target="_blank" rel="noopener" href="https://coursera.org/share/03487edbd7602759658f7c7f17aba20db4">View certificate →</a>
-        </div>
-        <div class="card">
-          <div class="provider-badge coursera">Coursera</div>
-          <h3>Neural Networks and Deep Learning</h3>
-          <a target="_blank" rel="noopener" href="https://www.coursera.org/account/accomplishments/verify/857DFPKUJ33E">View certificate →</a>
-        </div>
-        <div class="card">
-          <div class="provider-badge deeplearningai">DeepLearning.AI</div>
-          <h3>LangChain for LLM Application Development</h3>
-          <a target="_blank" rel="noopener" href="https://learn.deeplearning.ai/accomplishments/08048b15-2bba-485b-b75f-7e1d14c94983?usp=sharing">View certificate →</a>
-        </div>
-        <div class="card">
-          <div class="provider-badge edureka">Edureka</div>
-          <h3>Python For Data Science Professionals</h3>
-          <a target="_blank" rel="noopener" href="https://www.edureka.co/my-certificate/03621207a4fe5de6d3a94c42d26ea50e">View certificate →</a>
-        </div>
-        <div class="card">
-          <div class="provider-badge udemy">Udemy</div>
-          <h3>The Complete SQL Bootcamp</h3>
-          <a target="_blank" rel="noopener" href="https://www.udemy.com/certificate/UC-1c0aea36-1c4b-4d0c-b1c0-62f155d72f9f/">View certificate →</a>
+          <article class="system-card">
+            <div>
+              <div class="system-top">
+                <span class="system-id">SYS-04</span>
+                <span class="system-org">MathCo</span>
+              </div>
+              <h3>Retail Demand Forecasting, MILP &amp; Prod2Vec</h3>
+              <p class="system-desc">
+                Led store-level demand forecasting, shelf-space optimization, and product
+                substitution for a major Canadian retailer on Azure Databricks. Combined distributed
+                MILP with Word2Vec and agglomerative clustering (Prod2Vec) to refine substitutable groups.
+              </p>
+              <p class="system-outcome">
+                12% MAPE 3-month forecasts · 70% → 99% shelf occupancy · 8 hrs → 20 min optimization runtime.
+              </p>
+            </div>
+            <div class="tag-row">
+              <span class="tag">PySpark</span>
+              <span class="tag">Azure Databricks</span>
+              <span class="tag">PuLP / Gurobi</span>
+              <span class="tag">MILP</span>
+              <span class="tag">Word2Vec</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="skills" class="section">
-      <h2>Tech Stack</h2>
-      <div class="stack-bubbles">
-        <!-- (unchanged content for bubbles) -->
-        <!-- Programming & Core Language -->
-        <div class="bubble-card">
-          <div class="bubble-title">Programming & Core Language</div>
-          <div class="logo-cluster">
-            <span class="logo-chip"><img src="logos/tech_stack/python.png" alt="Python"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/numpy.png" alt="NumPy"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/pandas.png" alt="Pandas"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/polars.webp" alt="Polars"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/scipy.png" alt="SciPy"></span>
+    <!-- 02 / Experience -->
+    <section id="experience" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-heading-group">
+            <span class="section-index">02</span>
+            <h2 class="section-title">Experience</h2>
+          </div>
+          <p class="section-note">Jan 2019 – Present · Bengaluru, Kochi &amp; Chennai</p>
+        </div>
+
+        <div class="experience-list">
+          <!-- Thoughtworks -->
+          <article class="exp-entry">
+            <div class="exp-meta">
+              <span class="exp-period">Oct 2025 – Present</span>
+              <h3 class="exp-company">Thoughtworks</h3>
+              <p class="exp-role">Senior Consultant – Data Scientist | AI Engineering</p>
+              <span class="exp-badge">Current Role</span>
+            </div>
+
+            <div class="exp-body">
+              <div class="engagement-block">
+                <div class="engagement-label">Current Engagement</div>
+                <h4 class="engagement-title">Multimodal agentic recruitment platform</h4>
+                <ul class="exp-bullets">
+                  <li>Contributing to a recruitment platform with an avatar-enabled candidate mobile app and recruiter web app, supporting voice, chat, and avatar-based assistants.</li>
+                  <li>Designing agentic orchestration for sequential and parallel tool execution, including natural-language-to-GraphQL and downstream REST API integration.</li>
+                  <li>Evaluating Cube and MetricFlow semantic layers over PostgreSQL for natural-language lookups, aggregations, and comparative analytics.</li>
+                  <li>Experimenting with LLM query generation and evaluation on AWS Bedrock, optimizing for accuracy, latency, and inference cost.</li>
+                </ul>
+              </div>
+
+              <div class="engagement-block">
+                <div class="engagement-label">Previous Engagement</div>
+                <h4 class="engagement-title">Large-scale consumer conversational AI platform</h4>
+                <ul class="exp-bullets">
+                  <li>Contributed to bringing a consumer AI assistant and its partner skills onboarding platform from inception to production.</li>
+                  <li>Implemented MCP onboarding, governance, and validation across connectivity, security, tool schemas, and invocation reliability; developed OAuth 2.0 and PKCE flows.</li>
+                  <li>Built LLM-driven skill descriptions and system prompt generation for partner tool integration using LangGraph, LangChain, and Google ADK.</li>
+                  <li>Co-developed real-time speech-to-speech architecture, focusing on multilingual language consistency, code-switching, and speech reliability.</li>
+                  <li>Developed STT/TTS observability and evaluation for latency, voice quality, and language-level reliability; conducted high-concurrency audio load testing.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tiger Analytics -->
+          <article class="exp-entry">
+            <div class="exp-meta">
+              <span class="exp-period">Mar 2025 – Oct 2025</span>
+              <h3 class="exp-company">Tiger Analytics</h3>
+              <p class="exp-role">Lead Data Scientist</p>
+            </div>
+            <div class="exp-body">
+              <ul class="exp-bullets">
+                <li>Led development of an MLOps observability platform for model evaluation, anomaly detection, data quality, and drift monitoring; built reusable EDA and evaluation templates and SDK integrations.</li>
+                <li>Improved analysis performance by <strong>60%</strong> through Spark 4.0 integration and migration of Pandas bottlenecks to Polars.</li>
+                <li>Coordinated client requirements, issue resolution, and service operations to improve delivery efficiency.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- MathCo -->
+          <article class="exp-entry">
+            <div class="exp-meta">
+              <span class="exp-period">Jan 2023 – Mar 2025</span>
+              <h3 class="exp-company">MathCo – TheMathCompany</h3>
+              <p class="exp-role">Senior Data Scientist</p>
+            </div>
+            <div class="exp-body">
+              <ul class="exp-bullets">
+                <li>Led demand forecasting, shelf-space optimization, and product substitution initiatives for a major Canadian retailer.</li>
+                <li>Built gradient boosting demand forecasts using PySpark on Azure Databricks, achieving <strong>12% MAPE</strong> for three-month store-level forecasts.</li>
+                <li>Developed distributed MILP optimization with PuLP and Gurobi, increasing shelf occupancy from <strong>70% to 99%</strong> and reducing runtime from <strong>8 hours to 20 minutes</strong>.</li>
+                <li>Created Prod2Vec product embeddings combining transaction patterns and product attributes with Word2Vec and agglomerative clustering, reducing business corrections to product groups.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Convertcart -->
+          <article class="exp-entry">
+            <div class="exp-meta">
+              <span class="exp-period">Sep 2021 – Dec 2022</span>
+              <h3 class="exp-company">Convertcart</h3>
+              <p class="exp-role">Data Scientist</p>
+            </div>
+            <div class="exp-body">
+              <ul class="exp-bullets">
+                <li>Deployed customer segmentation models on GCP using hierarchical clustering and k-means; developed cluster explainability metrics to enable personalized marketing and product recommendations.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Vanilla Networks -->
+          <article class="exp-entry">
+            <div class="exp-meta">
+              <span class="exp-period">May 2020 – Aug 2021</span>
+              <h3 class="exp-company">Vanilla Networks Pvt Ltd</h3>
+              <p class="exp-role">Data Scientist</p>
+            </div>
+            <div class="exp-body">
+              <ul class="exp-bullets">
+                <li>Built an XGBoost and PySpark water-leak detection model for a UK utility, reducing false alarms by <strong>23%</strong> and improving operational resource allocation.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Teknuance -->
+          <article class="exp-entry">
+            <div class="exp-meta">
+              <span class="exp-period">Jan 2019 – Mar 2020</span>
+              <h3 class="exp-company">Teknuance Info Solutions Pvt Ltd</h3>
+              <p class="exp-role">Research and Developer, Machine Learning</p>
+            </div>
+            <div class="exp-body">
+              <ul class="exp-bullets">
+                <li>Developed a graph-theory-based natural-language-to-Python analytics tool for data visualization and a chart recommendation system for business intelligence.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Technical Skills -->
+    <section id="skills" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-heading-group">
+            <span class="section-index">03</span>
+            <h2 class="section-title">Technical Stack</h2>
+          </div>
+          <p class="section-note">Tools and platforms used in production.</p>
+        </div>
+
+        <div class="skills-matrix">
+          <div class="skill-row">
+            <div class="skill-category">Agentic AI</div>
+            <div class="skill-items">
+              <span class="skill-chip">MCP</span>
+              <span class="skill-chip">LangGraph</span>
+              <span class="skill-chip">LangChain</span>
+              <span class="skill-chip">Google ADK</span>
+              <span class="skill-chip">LLM Tool Calling</span>
+              <span class="skill-chip">Prompt Engineering</span>
+              <span class="skill-chip">Agent Evaluation</span>
+              <span class="skill-chip">GraphQL</span>
+              <span class="skill-chip">REST APIs</span>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-category">Voice AI &amp; Observability</div>
+            <div class="skill-items">
+              <span class="skill-chip">STT / TTS</span>
+              <span class="skill-chip">Soniox</span>
+              <span class="skill-chip">Google Chirp 3 HD</span>
+              <span class="skill-chip">ElevenLabs</span>
+              <span class="skill-chip">Sarvam</span>
+              <span class="skill-chip">Langfuse</span>
+              <span class="skill-chip">LangSmith</span>
+              <span class="skill-chip">OpenTelemetry</span>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-category">Engineering &amp; Cloud</div>
+            <div class="skill-items">
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">SQL</span>
+              <span class="skill-chip">PySpark</span>
+              <span class="skill-chip">FastAPI</span>
+              <span class="skill-chip">Docker</span>
+              <span class="skill-chip">Kubernetes</span>
+              <span class="skill-chip">AWS Bedrock</span>
+              <span class="skill-chip">Azure AI Foundry</span>
+              <span class="skill-chip">GCP</span>
+              <span class="skill-chip">Databricks</span>
+              <span class="skill-chip">PostgreSQL</span>
+              <span class="skill-chip">Spanner</span>
+              <span class="skill-chip">MongoDB</span>
+              <span class="skill-chip">Vespa</span>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-category">ML &amp; Optimization</div>
+            <div class="skill-items">
+              <span class="skill-chip">scikit-learn</span>
+              <span class="skill-chip">XGBoost</span>
+              <span class="skill-chip">LightGBM</span>
+              <span class="skill-chip">TensorFlow</span>
+              <span class="skill-chip">MLflow</span>
+              <span class="skill-chip">Time-Series Forecasting</span>
+              <span class="skill-chip">Clustering</span>
+              <span class="skill-chip">MILP</span>
+              <span class="skill-chip">PuLP</span>
+              <span class="skill-chip">Gurobi</span>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-category">Data Engineering</div>
+            <div class="skill-items">
+              <span class="skill-chip">Spark ML</span>
+              <span class="skill-chip">Pandas</span>
+              <span class="skill-chip">Polars</span>
+              <span class="skill-chip">NumPy</span>
+              <span class="skill-chip">Ray</span>
+              <span class="skill-chip">Distributed Training &amp; Evaluation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Education & Certifications -->
+    <section id="education" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-heading-group">
+            <span class="section-index">04</span>
+            <h2 class="section-title">Education &amp; Certifications</h2>
           </div>
         </div>
 
-        <!-- Machine Learning & AI Frameworks -->
-        <div class="bubble-card">
-          <div class="bubble-title">Machine Learning & AI Frameworks</div>
-          <div class="logo-cluster">
-            <span class="logo-chip"><img src="logos/tech_stack/pytorch.png" alt="PyTorch"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/tensorflow.png" alt="TensorFlow"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/sklearn.png" alt="Scikit-learn"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/xgboost.png" alt="XGBoost"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/lightgbm.svg" alt="LightGBM"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/spark_ml.jpg" alt="Spark ML"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/pyspark.png" alt="PySpark"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/ray.png" alt="Ray"></span>
+        <div class="edu-cert-grid">
+          <div class="panel-card">
+            <div class="panel-eyebrow">Education</div>
+            <h3 class="edu-school">Indian Institute of Science Education and Research (IISER), Bhopal</h3>
+            <p class="edu-degree">BS–MS, Mathematics · Aug 2018</p>
+            <p class="edu-detail">
+              <strong>Master’s thesis:</strong> Algebraic graph theory and graph embeddings on topological surfaces.
+            </p>
+            <p class="edu-detail">
+              <strong>Coursework:</strong> Algorithms, probability and statistics, linear algebra, and graph theory.
+            </p>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-eyebrow">Certifications</div>
+            <div class="cert-list">
+              <div class="cert-item">
+                <div>
+                  <div class="cert-name">Deep Learning Specialization</div>
+                  <div class="cert-issuer">Coursera · 5-course specialization</div>
+                </div>
+                <span class="cert-date">Dec 2020</span>
+              </div>
+
+              <div class="cert-item">
+                <div>
+                  <a
+                    class="cert-name"
+                    href="https://www.udemy.com/certificate/UC-1c0aea36-1c4b-4d0c-b1c0-62f155d72f9f/"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    The Complete SQL Bootcamp ↗
+                  </a>
+                  <div class="cert-issuer">Udemy</div>
+                </div>
+                <span class="cert-date">Jul 2021</span>
+              </div>
+
+              <div class="cert-item">
+                <div>
+                  <a
+                    class="cert-name"
+                    href="https://www.edureka.co/my-certificate/03621207a4fe5de6d3a94c42d26ea50e"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Python for Data Science Professional ↗
+                  </a>
+                  <div class="cert-issuer">Edureka</div>
+                </div>
+                <span class="cert-date">Sep 2019</span>
+              </div>
+            </div>
+
+            <details class="cert-disclosure">
+              <summary>Verified course certificates (12)</summary>
+              <ul class="cert-archive">
+                <li>
+                  <a href="https://learn.deeplearning.ai/accomplishments/08048b15-2bba-485b-b75f-7e1d14c94983?usp=sharing" target="_blank" rel="noopener">LangChain for LLM Application Development</a>
+                  <span>DeepLearning.AI</span>
+                </li>
+                <li>
+                  <a href="https://www.coursera.org/account/accomplishments/verify/857DFPKUJ33E" target="_blank" rel="noopener">Neural Networks and Deep Learning</a>
+                  <span>Coursera</span>
+                </li>
+                <li>
+                  <a href="https://coursera.org/share/03487edbd7602759658f7c7f17aba20db4" target="_blank" rel="noopener">Improving Deep Neural Networks</a>
+                  <span>Coursera</span>
+                </li>
+                <li>
+                  <a href="https://coursera.org/share/51cebffcd993570d37d3678bd8e27c1d" target="_blank" rel="noopener">Structuring Machine Learning Projects</a>
+                  <span>Coursera</span>
+                </li>
+                <li>
+                  <a href="https://coursera.org/share/8950fe1e56061ebc07c3532a20a2859f" target="_blank" rel="noopener">Convolutional Neural Networks</a>
+                  <span>Coursera</span>
+                </li>
+                <li>
+                  <a href="https://coursera.org/share/8afdea193b65ce14e5ac9af00a0f7d9b" target="_blank" rel="noopener">Sequence Models</a>
+                  <span>Coursera</span>
+                </li>
+                <li>
+                  <a href="https://coursera.org/share/56055f5ec2417c2e803901790cc8810b" target="_blank" rel="noopener">NLP with Classification &amp; Vector Spaces</a>
+                  <span>Coursera</span>
+                </li>
+                <li>
+                  <a href="https://coursera.org/share/c0fd14d22688a375667a2b282fc646cf" target="_blank" rel="noopener">Introduction to TensorFlow for AI, ML, and DL</a>
+                  <span>Coursera</span>
+                </li>
+                <li>
+                  <a href="https://coursera.org/share/52271ce8af6234c7a784a939ebd575c2" target="_blank" rel="noopener">Supervised Machine Learning: Regression and Classification</a>
+                  <span>Coursera</span>
+                </li>
+                <li>
+                  <a href="https://coursera.org/share/35136a6b9cce626765e52cb3ea2cf8a5" target="_blank" rel="noopener">Foundations: Data, Data, Everywhere</a>
+                  <span>Coursera</span>
+                </li>
+                <li>
+                  <a href="https://www.udemy.com/certificate/UC-1c0aea36-1c4b-4d0c-b1c0-62f155d72f9f/" target="_blank" rel="noopener">The Complete SQL Bootcamp</a>
+                  <span>Udemy</span>
+                </li>
+                <li>
+                  <a href="https://www.edureka.co/my-certificate/03621207a4fe5de6d3a94c42d26ea50e" target="_blank" rel="noopener">Python For Data Science Professionals</a>
+                  <span>Edureka</span>
+                </li>
+              </ul>
+            </details>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Optimization & OR Tools -->
-        <div class="bubble-card">
-          <div class="bubble-title">Optimization & OR Tools</div>
-          <div class="logo-cluster">
-            <span class="logo-chip"><img src="logos/tech_stack/gurobi.jpg" alt="Gurobi"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/pulp.svg" alt="PuLP"></span>
+    <!-- 05 / Writing & Study Notes -->
+    <section id="writing" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-heading-group">
+            <span class="section-index">05</span>
+            <h2 class="section-title">Writing &amp; Study Notes</h2>
           </div>
+          <a class="section-note" href="https://medium.com/@ashwinkoodathil" target="_blank" rel="noopener">All posts on Medium ↗</a>
         </div>
 
-        <!-- NLP & LLM APIs -->
-        <div class="bubble-card">
-          <div class="bubble-title">NLP & LLM APIs</div>
-          <div class="logo-cluster">
-            <span class="logo-chip"><img src="logos/tech_stack/nltk.png" alt="NLTK"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/spacy.png" alt="spaCy"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/hugging_face.png" alt="Hugging Face"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/langchain.png" alt="LangChain"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/langgraph.png" alt="LangGraph"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/Ollama.png" alt="Ollama"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/openai.jpg" alt="OpenAI"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/gemini.png" alt="Gemini"></span>
-          </div>
-        </div>
+        <div class="writing-grid">
+          <a
+            class="writing-card"
+            href="https://medium.com/@ashwinkoodathil/lets-learn-langchain-together-part-1-97bfcdf4b28d"
+            target="_blank"
+            rel="noopener"
+          >
+            <div>
+              <div class="writing-kind">Article · Medium</div>
+              <h3>Let’s Learn LangChain Together — Part 1</h3>
+              <p>Prompts and memory foundations with practical snippets and patterns.</p>
+            </div>
+            <span class="writing-link">Read article ↗</span>
+          </a>
 
-        <!-- Data Visualization & BI -->
-        <div class="bubble-card">
-          <div class="bubble-title">Data Visualization & BI</div>
-          <div class="logo-cluster">
-            <span class="logo-chip"><img src="logos/tech_stack/matplotlib.svg" alt="Matplotlib"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/seaborn.svg" alt="Seaborn"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/plotly.png" alt="Plotly"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/excel.png" alt="Excel"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/powerbi.png" alt="Power BI"></span>
-          </div>
-        </div>
+          <a
+            class="writing-card"
+            href="https://medium.com/@ashwinkoodathil/lets-learn-langchain-together-part-2-chains-rag-and-evaluation-lcel-600a4c3dca1a"
+            target="_blank"
+            rel="noopener"
+          >
+            <div>
+              <div class="writing-kind">Article · Medium</div>
+              <h3>Let’s Learn LangChain Together — Part 2</h3>
+              <p>Chains, RAG pipelines, evaluation workflows, and LCEL patterns.</p>
+            </div>
+            <span class="writing-link">Read article ↗</span>
+          </a>
 
-        <!-- Databases -->
-        <div class="bubble-card">
-          <div class="bubble-title">Databases</div>
-          <div class="logo-cluster">
-            <span class="logo-chip"><img src="logos/tech_stack/postgresql.svg" alt="PostgreSQL"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/mysql.png" alt="MySQL"></span>
-          </div>
-        </div>
+          <a class="writing-card" href="learnings/transformers.html">
+            <div>
+              <div class="writing-kind">Study Note · Mathematics &amp; PyTorch</div>
+              <h3>Transformers: A Mathematical Approach</h3>
+              <p>First-principles derivations covering attention, RoPE, RMSNorm, SwiGLU, GQA/MLA, KV caching, and alignment.</p>
+            </div>
+            <span class="writing-link">Open study note →</span>
+          </a>
 
-        <!-- MLOps & Experiment Tracking -->
-        <div class="bubble-card">
-          <div class="bubble-title">MLOps & Experiment Tracking</div>
-          <div class="logo-cluster">
-            <span class="logo-chip"><img src="logos/tech_stack/mlflow.png" alt="MLflow"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/databricks.png" alt="Databricks"></span>
-          </div>
-        </div>
-
-        <!-- Cloud Platforms -->
-        <div class="bubble-card">
-          <div class="bubble-title">Cloud Platforms</div>
-          <div class="logo-cluster">
-            <span class="logo-chip"><img src="logos/tech_stack/aws.png" alt="AWS"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/azure.png" alt="Azure"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/gcp.png" alt="Google Cloud"></span>
-          </div>
-        </div>
-
-        <!-- Deployment & DevOps -->
-        <div class="bubble-card">
-          <div class="bubble-title">Deployment & DevOps</div>
-          <div class="logo-cluster">
-            <span class="logo-chip"><img src="logos/tech_stack/docker.avif" alt="Docker"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/fastapi.png" alt="FastAPI"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/flask.png" alt="Flask"></span>
-            <span class="logo-chip"><img src="logos/tech_stack/github.png" alt="GitHub"></span>
-          </div>
+          <a class="writing-card" href="study_plans/index.html">
+            <div>
+              <div class="writing-kind">Syllabus · 24-Week Roadmap</div>
+              <h3>AI Systems Engineering Syllabus</h3>
+              <p>Four-part curriculum spanning deep learning, Transformers, agentic orchestration, MCP, voice AI, and production eval.</p>
+            </div>
+            <span class="writing-link">View syllabus →</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Contact / Footer -->
   <footer class="site-footer" id="contact">
-    <div class="footer-inner">
-      <div class="contact-block">
-        <h2 class="footer-title">Contact</h2>
-        <p class="contact-line">
-          <a href="tel:+919179643031">+91 917-964-3031</a>
-          <span class="dot">•</span>
-          <a href="mailto:kashwinofficial@gmail.com">kashwinofficial@gmail.com</a>
-          <span class="dot">•</span>
-          <span class="location">Bengaluru, India</span>
-          <span class="dot">•</span>
-          <span class="footer-resume"><a href="ashwin_koodathil_resume.pdf" download>Resume Download</a></span>
-        </p>
-        <p class="muted">Open to project collaborations and research partnerships</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-eyebrow">Contact</div>
+          <h2 class="footer-heading">Let’s build something reliable.</h2>
+          <p class="footer-copy">
+            Open to discussions on agentic AI systems, real-time voice architectures,
+            applied machine learning, and research collaborations.
+          </p>
+          <div class="contact-actions">
+            <div class="footer-email-wrap">
+              <a class="footer-email-link" href="mailto:kashwinofficial@gmail.com">kashwinofficial@gmail.com</a>
+              <button class="copy-btn" type="button" id="copy-email" data-email="kashwinofficial@gmail.com">Copy</button>
+            </div>
+          </div>
+        </div>
 
-        <div class="socials" aria-label="Social links">
-          <a class="icon" href="mailto:kashwinofficial@gmail.com" aria-label="Gmail" rel="noopener">
-            <img src="logos/social_media_logos/gmail.webp" alt="Gmail" />
-          </a>
-          <a class="icon" href="https://linkedin.com/in/ashwin-koodathil/" target="_blank" aria-label="LinkedIn" rel="noopener">
-            <img src="logos/social_media_logos/linkedin.png" alt="LinkedIn" />
-          </a>
-          <a class="icon" href="https://github.com/ashwin-koodathil" target="_blank" aria-label="GitHub" rel="noopener">
-            <img src="logos/social_media_logos/github.png" alt="GitHub" />
-          </a>
-          <a class="icon" href="https://medium.com/@ashwinkoodathil" target="_blank" aria-label="Medium" rel="noopener">
-            <img src="logos/social_media_logos/medium.png" alt="Medium" />
-          </a>
+        <div class="footer-links-col">
+          <div class="footer-detail-row">
+            <span class="footer-detail-label">Phone</span>
+            <a href="tel:+919179643031">+91 917-964-3031</a>
+          </div>
+          <div class="footer-detail-row">
+            <span class="footer-detail-label">Location</span>
+            <span class="footer-detail-value">Bengaluru, India</span>
+          </div>
+          <div class="footer-detail-row">
+            <span class="footer-detail-label">Resume</span>
+            <a href="ashwin_koodathil_resume.pdf" download>ashwin_koodathil_resume.pdf ↓</a>
+          </div>
+          <div class="footer-detail-row">
+            <span class="footer-detail-label">Profiles</span>
+            <span>
+              <a href="https://github.com/ashwin951" target="_blank" rel="noopener">GitHub</a> ·
+              <a href="https://www.linkedin.com/in/ashwin-koodathil/" target="_blank" rel="noopener">LinkedIn</a> ·
+              <a href="https://medium.com/@ashwinkoodathil" target="_blank" rel="noopener">Medium</a>
+            </span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="footer-meta">© 2025 Ashwin Koodathil</div>
+      <div class="footer-bottom">
+        <span>© 2026 Ashwin Koodathil</span>
+        <span>Bengaluru · AI Engineering</span>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('nav-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      if (toggle && mobileMenu) {
+        toggle.addEventListener('click', function () {
+          const isOpen = mobileMenu.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const copyBtn = document.getElementById('copy-email');
+      if (copyBtn && navigator.clipboard) {
+        copyBtn.addEventListener('click', function () {
+          const email = copyBtn.getAttribute('data-email');
+          navigator.clipboard.writeText(email).then(function () {
+            copyBtn.textContent = 'Copied';
+            window.setTimeout(function () {
+              copyBtn.textContent = 'Copy';
+            }, 1800);
+          }).catch(function () {});
+        });
+      }
+
+      const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+      const sectionIds = navLinks
+        .map(function (a) { return a.getAttribute('href'); })
+        .filter(function (href) { return href && href.startsWith('#'); });
+
+      const sections = sectionIds
+        .map(function (id) { return document.querySelector(id); })
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const targetHref = '#' + entry.target.id;
+            navLinks.forEach(function (link) {
+              link.classList.toggle('active', link.getAttribute('href') === targetHref);
+            });
+          });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -2,29 +2,92 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Learning Notes - Ashwin Koodathil</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Notes — Ashwin Koodathil</title>
+  <meta
+    name="description"
+    content="Technical learning notes and study roadmaps by Ashwin Koodathil on Transformers, LLMs, agentic AI, and production ML systems."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314171c'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='14' font-weight='700'%3EAK%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="../style.css" />
 </head>
-<body>
-  <header>
-    <div class="header-bg">
-      <h1>Personal Learning Notes</h1>
-      <nav>
-        <a href="../index.html">← Back to Home</a>
-      </nav>
+<body class="doc-page">
+  <nav class="site-nav" aria-label="Learning notes navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AK</span>
+        <span>Ashwin Koodathil</span>
+        <span class="brand-role">Learning Notes</span>
+      </a>
+
+      <div class="nav-actions">
+        <a class="nav-resume-btn" href="../index.html">← Portfolio</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="doc-hero">
+    <div class="container">
+      <div class="doc-breadcrumb">
+        <a href="../index.html">Portfolio</a>
+        <span>/</span>
+        <span>Learning Notes</span>
+      </div>
+      <h1 class="doc-title">Technical Study Notes &amp; Syllabi</h1>
+      <p class="doc-lead">
+        First-principles notes and structured engineering syllabi across Transformer mathematics,
+        agentic orchestration, voice pipelines, and production observability.
+      </p>
     </div>
   </header>
 
-  <main>
-    <section class="section">
-      <h2>Table of Contents</h2>
-      <ul>
-        <li><a href="transformers.html">Transformers: A Mathematical approach</a></li>
-      </ul>
-    </section>
+  <main class="doc-main">
+    <div class="container">
+      <div class="writing-grid">
+        <a class="writing-card" href="transformers.html">
+          <div>
+            <div class="writing-kind">Study Note · Mathematics &amp; PyTorch</div>
+            <h3>Transformers: A Mathematical Approach</h3>
+            <p>
+              Derivations and reference implementations covering scaled dot-product attention, RoPE,
+              RMSNorm, SwiGLU, GQA/MLA, KV caching, and alignment.
+            </p>
+          </div>
+          <span class="writing-link">Open study note →</span>
+        </a>
+
+        <a class="writing-card" href="../study_plans/index.html">
+          <div>
+            <div class="writing-kind">Syllabus · 24-Week Roadmap</div>
+            <h3>AI Systems Engineering Syllabus</h3>
+            <p>
+              Four-part progression from deep learning foundations and Transformer internals to
+              agentic orchestration, MCP, voice AI, and production evaluation.
+            </p>
+          </div>
+          <span class="writing-link">View syllabus →</span>
+        </a>
+      </div>
+    </div>
   </main>
 
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>© 2026 Ashwin Koodathil</span>
+        <span><a href="../index.html" style="color: #93c5fd;">← Back to Portfolio</a></span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

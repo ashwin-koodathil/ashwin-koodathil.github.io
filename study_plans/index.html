@@ -2,476 +2,509 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>AI Mastery Syllabus: Deep Learning, Generative AI & LLM-Ops</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    :root {
-      --bg:#0f111a;
-      --card:#1f2236;
-      --fg:#e3e8ff;
-      --muted:#8a93b2;
-      --radius:12px;
-      --shadow:0 20px 40px -10px rgba(0,0,0,0.4);
-      --accent:#7c5cff;
-      --mono: "Fira Code", monospace;
-      font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    }
-    *{box-sizing:border-box;}
-    body {
-      margin:0;
-      background: linear-gradient(135deg,#0f111a 0%,#1b1f38 70%);
-      color: var(--fg);
-      line-height:1.5;
-      min-height:100vh;
-    }
-    a{color: var(--accent); text-decoration:none;}
-    a:hover{text-decoration:underline;}
-    .container{
-      max-width: 1100px;
-      margin:0 auto;
-      padding:2rem 1rem 4rem;
-    }
-    header{
-      display:flex;
-      flex-wrap:wrap;
-      justify-content: space-between;
-      align-items:flex-start;
-      gap:1rem;
-      padding-bottom:1rem;
-      border-bottom:1px solid rgba(255,255,255,0.08);
-    }
-    h1{
-      margin:0;
-      font-size:2.2rem;
-      line-height:1.1;
-    }
-    .subtitle{
-      margin:0.3rem 0 0;
-      font-size:0.95rem;
-      color: var(--muted);
-    }
-    nav {
-      margin-top:0.5rem;
-    }
-    .nav-links {
-      display:flex;
-      gap:1rem;
-      flex-wrap:wrap;
-      font-size:0.9rem;
-      padding:0;
-      list-style:none;
-    }
-    .nav-links a{
-      background: rgba(255,255,255,0.05);
-      padding:6px 12px;
-      border-radius:8px;
-      display:inline-block;
-    }
-    section{
-      margin-top:2rem;
-    }
-    .part-pill{
-      display:inline-block;
-      background: var(--accent);
-      padding:4px 14px;
-      border-radius:999px;
-      font-size:0.65rem;
-      text-transform:uppercase;
-      letter-spacing:1px;
-      margin-bottom:6px;
-    }
-    .grid{
-      display:grid;
-      gap:1.5rem;
-    }
-    .card{
-      background: var(--card);
-      border-radius: var(--radius);
-      padding:1.5rem 1.75rem;
-      position:relative;
-      box-shadow: var(--shadow);
-    }
-    table{
-      width:100%;
-      border-collapse:collapse;
-      margin-top:0.5rem;
-      font-size:0.9rem;
-    }
-    th, td{
-      padding:12px 10px;
-      text-align:left;
-    }
-    th{
-      background:rgba(255,255,255,0.05);
-      position:sticky;
-      top:0;
-    }
-    tr{
-      border-bottom:1px solid rgba(255,255,255,0.07);
-    }
-    .small{
-      font-size:0.75rem;
-      color: var(--muted);
-    }
-    .badge{
-      background: rgba(255,255,255,0.08);
-      padding:4px 10px;
-      border-radius:8px;
-      font-size:0.7rem;
-    }
-    .resource-list{
-      list-style:none;
-      padding:0;
-      margin:0;
-    }
-    .resource-list li{
-      margin-bottom:8px;
-    }
-    .code {
-      background: rgba(255,255,255,0.04);
-      padding:8px 12px;
-      border-radius:6px;
-      font-family: var(--mono);
-      overflow-x:auto;
-      font-size:0.8rem;
-    }
-    .footer{
-      margin-top:4rem;
-      padding-top:2rem;
-      border-top:1px solid rgba(255,255,255,0.08);
-      display:flex;
-      flex-wrap:wrap;
-      gap:1rem;
-      justify-content: space-between;
-      font-size:0.8rem;
-    }
-    .pill {background: rgba(255,255,255,0.1);padding:6px 12px;border-radius:50px;font-size:0.7rem;margin-right:4px;display:inline-block;}
-    @media (min-width:900px){
-      .two-col{grid-template-columns:1fr 1fr;}
-    }
-    .highlight{
-      background: linear-gradient(90deg,var(--accent) 0%, #ff8ec0 100%);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-    .timeline{
-      margin-top:0.25rem;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Systems Engineering Syllabus — Ashwin Koodathil</title>
+  <meta
+    name="description"
+    content="A 24-week technical roadmap spanning deep learning foundations, Transformer internals, agentic orchestration, MCP, voice AI, observability, and production evaluation."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314171c'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='14' font-weight='700'%3EAK%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../style.css" />
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div>
-        <div class="part-pill">AI Mastery Syllabus</div>
-        <h1>Deep Learning → Generative AI → LLM-Ops</h1>
-        <p class="subtitle">Three-part curated pathway: foundation, creative large language modeling, and production-grade operations. Ready for GitHub Pages, portfolio, and real-world deployment.</p>
-      </div>
-      <nav aria-label="main nav">
-        <ul class="nav-links">
-          <li><a href="#part1">Part 1: Deep Learning</a></li>
-          <li><a href="#part2">Part 2: Generative AI & LLM</a></li>
-          <li><a href="#part3">Part 3: LLM-Ops</a></li>
-          <li><a href="#resources">Resources</a></li>
-          <li><a href="#capstone">Capstone</a></li>
-        </ul>
-      </nav>
-    </header>
+<body class="doc-page">
+  <!-- Sticky Top Navigation -->
+  <nav class="site-nav" aria-label="Syllabus navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AK</span>
+        <span>Ashwin Koodathil</span>
+        <span class="brand-role">Study Plans</span>
+      </a>
 
-    <!-- Part 1 -->
-    <section id="part1">
-      <div class="card">
-        <div class="badge">Part 1</div>
-        <h2>Deep Learning & Prerequisites to LLMs</h2>
-        <p>Weeks 1–6: Build the mathematical, architectural, and implementation foundation so that Transformers and LLMs feel natural—no black boxes, only understood systems.</p>
+      <ul class="nav-links">
+        <li><a href="#part1">Foundations</a></li>
+        <li><a href="#part2">Transformers</a></li>
+        <li><a href="#part3">Agentic &amp; Voice</a></li>
+        <li><a href="#part4">Ops &amp; Eval</a></li>
+        <li><a href="#capstone">Capstone</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
 
-        <div class="grid two-col">
-          <div class="card" style="background:rgba(124,92,255,0.05);">
-            <h3>Why It Matters</h3>
-            <p>LLMs are composed of deep neural components. Understanding optimization, activations, CNNs, and sequence modeling gives you interpretability, control, and debugging power.</p>
-          </div>
-          <div class="card" style="background:rgba(124,92,255,0.05);">
-            <h3>Weekly Timeline</h3>
-            <table>
-              <thead>
-                <tr>
-                  <th>Week</th>
-                  <th>Focus</th>
-                  <th>Deliverable</th>
-                  <th>Key Resource</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>Python, NumPy & ML prerequisites</td>
-                  <td>Normalization pipeline + linear regression</td>
-                  <td><a href="https://developers.google.com/machine-learning/crash-course/prereqs-and-prework?utm_source=chatgpt.com">Google ML Crash Course</a></td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>Gradient descent & backprop</td>
-                  <td>MLP with visualization of gradients</td>
-                  <td><a href="https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent?utm_source=chatgpt.com">Gradient Descent module</a></td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td>Activations & initialization</td>
-                  <td>Compare ReLU/tanh convergence</td>
-                  <td><a href="http://neuralnetworksanddeeplearning.com/">Nielsen's Book</a>, <em>3Blue1Brown</em></td>
-                </tr>
-                <tr>
-                  <td>4</td>
-                  <td>Regularization & optimizers</td>
-                  <td>Tune dropout, weight decay, learning rate</td>
-                  <td><em>Hands-On Machine Learning</em> by Géron</td>
-                </tr>
-                <tr>
-                  <td>5</td>
-                  <td>CNNs</td>
-                  <td>Build ConvNet on CIFAR-10</td>
-                  <td><a href="https://www.coursera.org/learn/convolutional-neural-networks?utm_source=chatgpt.com">DeepLearning.AI CNN course</a></td>
-                </tr>
-                <tr>
-                  <td>6</td>
-                  <td>RNNs / LSTMs</td>
-                  <td>Character-level LSTM text generator</td>
-                  <td><a href="https://www.coursera.org/learn/sequence-models?utm_source=chatgpt.com">Sequence Models (DeepLearning.AI)</a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <p class="small">Optional deep dives: matrix calculus for DL, vanishing/exploding gradients papers, and visual intuition from 3Blue1Brown.</p>
-      </div>
-    </section>
-
-    <!-- Part 2 -->
-    <section id="part2">
-      <div class="card">
-        <div class="badge">Part 2</div>
-        <h2>Generative AI & Large Language Models</h2>
-        <p>Weeks 7–14: Transition from representation to generation—build, tune, prompt, and deploy large language systems and creative models.</p>
-
-        <div class="grid two-col">
-          <div class="card">
-            <h3>Why It Matters</h3>
-            <p>Generative AI is the layer where models produce novel content. Understanding transformers, prompt design, instruction tuning, and few-shot reasoning unlocks LLM utility.</p>
-          </div>
-          <div class="card">
-            <h3>Weekly Timeline</h3>
-            <table>
-              <thead>
-                <tr>
-                  <th>Week</th>
-                  <th>Topic</th>
-                  <th>Project</th>
-                  <th>Core Resource</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>7</td>
-                  <td>Unsupervised / VAEs / GANs</td>
-                  <td>Train VAE / GAN on MNIST</td>
-                  <td>DeepLearning.AI Unsupervised module; Goodfellow's <em>Deep Learning</em></td>
-                </tr>
-                <tr>
-                  <td>8</td>
-                  <td>Diffusion Models</td>
-                  <td>Experiment with Hugging Face diffusers</td>
-                  <td><a href="https://huggingface.co/docs/diffusers/index?utm_source=chatgpt.com">Hugging Face Diffusers</a></td>
-                </tr>
-                <tr>
-                  <td>9</td>
-                  <td>Transformer Mechanics</td>
-                  <td>Mini Transformer block from scratch</td>
-                  <td><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></td>
-                </tr>
-                <tr>
-                  <td>10</td>
-                  <td>Pretrained LLMs</td>
-                  <td>Feature extraction with BERT/GPT-2</td>
-                  <td>Hugging Face Models & Architecture docs</td>
-                </tr>
-                <tr>
-                  <td>11</td>
-                  <td>Fine-Tuning / Instruction Tuning</td>
-                  <td>Fine-tune GPT-2 on Q&A</td>
-                  <td><a href="https://www.coursera.org/specializations/generative-ai-engineering-with-llms?utm_source=chatgpt.com">Generative AI Engineering (DeepLearning.AI/HuggingFace)</a></td>
-                </tr>
-                <tr>
-                  <td>12</td>
-                  <td>Prompt Engineering & Chain-of-Thought</td>
-                  <td>Design reasoning prompts, few-shot templates</td>
-                  <td>Prompt engineering guides (e.g., Lakera, community blogs)</td>
-                </tr>
-                <tr>
-                  <td>13</td>
-                  <td>Agentic prompt chaining</td>
-                  <td>Build a multi-prompt agent (math/QA)</td>
-                  <td>LangChain starter guides + Hugging Face</td>
-                </tr>
-                <tr>
-                  <td>14</td>
-                  <td>Deploy & polish</td>
-                  <td>Deploy agent on Gradio / HF Spaces</td>
-                  <td><a href="https://www.coursera.org/projects/open-source-models-with-hugging-face?utm_source=chatgpt.com">Hugging Face Project</a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <p class="small">Include few-shot scaffolding, self-consistency ensemble prompts, and data filtering to improve generation quality.</p>
-      </div>
-    </section>
-
-    <!-- Part 3 -->
-    <section id="part3">
-      <div class="card">
-        <div class="badge">Part 3</div>
-        <h2>LLM-Ops & Productionization</h2>
-        <p>Weeks 15–20: Turn your LLMs and agents into robust, versioned, safe, monitored, cost-aware systems in real environments.</p>
-
-        <div class="grid two-col">
-          <div class="card">
-            <h3>Core Philosophy</h3>
-            <p>LLM-Ops brings observability, governance, cost control, safety, and reproducibility—making living language models enterprise-grade and dependable.</p>
-          </div>
-          <div class="card">
-            <h3>Weekly Timeline</h3>
-            <table>
-              <thead>
-                <tr>
-                  <th>Week</th>
-                  <th>Focus</th>
-                  <th>Deliverable</th>
-                  <th>Resource</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>15</td>
-                  <td>LLM-Ops Lifecycle</td>
-                  <td>Prompt workflow backlog design</td>
-                  <td><a href="https://www.coursera.org/specializations/large-language-model-operations?utm_source=chatgpt.com">LLMOps Specialization (Duke)</a></td>
-                </tr>
-                <tr>
-                  <td>16</td>
-                  <td>Data/Fine-Tuning Pipelines</td>
-                  <td>Modular prompt+data pipeline with versioning</td>
-                  <td>Hugging Face LLM Course</td>
-                </tr>
-                <tr>
-                  <td>17</td>
-                  <td>PromptOps & Safety</td>
-                  <td>Guardrail wrappers, hallucination filters</td>
-                  <td>OpenAI Guardrails / Anthropic prompt safety</td>
-                </tr>
-                <tr>
-                  <td>18</td>
-                  <td>Evaluation & Monitoring</td>
-                  <td>Automated LLM-as-judge suite, misalignment alerts</td>
-                  <td>LangSmith + LangChain Evaluation</td>
-                </tr>
-                <tr>
-                  <td>19</td>
-                  <td>Versioning & Cost Ops</td>
-                  <td>Model A/B, cost/latency dashboard</td>
-                  <td>LLMOps specialization + OpenAI production docs</td>
-                </tr>
-                <tr>
-                  <td>20</td>
-                  <td>Deployment & Scaling</td>
-                  <td>Multi-agent live pipeline with logging</td>
-                  <td>Production best practices (OpenAI blog, Duke course)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <p class="small">Build the ethical prompt-guard flywheel: Input → Prompt → Eval → Guardrail → Log → Iterate.</p>
-      </div>
-    </section>
-
-    <!-- Capstone -->
-    <section id="capstone">
-      <div class="card">
-        <div class="badge">Capstone</div>
-        <h2>Portfolio & Integration Project</h2>
-        <p>By Week 21–24, combine parts 1–3 into a deployable, observable, and versioned artifact. Examples:</p>
-        <ul>
-          <li>Retrieval-augmented storytelling / knowledge agent with prompt governance and live UI.</li>
-          <li>Multi-agent RL + LLM hybrid (e.g., instruction agent that adapts via feedback loops).</li>
-          <li>Full LLM-Ops dashboard: prompt version history + safety audits + cost curves + A/B serving.</li>
-        </ul>
-        <p>Deploy on: GitHub Pages, Hugging Face Spaces, Dockerized API (Flask/FastAPI), add README + test harness.</p>
-      </div>
-    </section>
-
-    <!-- Resources -->
-    <section id="resources">
-      <div class="card">
-        <div class="badge">Resources</div>
-        <h2>Canonical Links & Tools</h2>
-        <div class="grid two-col">
-          <div class="card">
-            <h3>Foundations</h3>
-            <ul class="resource-list">
-              <li><strong>Google ML Crash Course:</strong> https://developers.google.com/machine-learning/crash-course</li>
-              <li><strong>Nielsen’s Neural Networks Book:</strong> http://neuralnetworksanddeeplearning.com/</li>
-              <li><strong>3Blue1Brown Deep Learning Intuition:</strong> https://www.youtube.com/3blue1brown</li>
-              <li><strong>Hands-On ML (Géron):</strong> Book (practical TensorFlow/Keras)</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Generative & LLM</h3>
-            <ul class="resource-list">
-              <li><strong>DeepLearning.AI Generative AI with LLMs:</strong> https://www.coursera.org/learn/generative-ai-with-llms</li>
-              <li><strong>Generative AI Engineering with LLMs:</strong> https://www.coursera.org/specializations/generative-ai-engineering-with-llms</li>
-              <li><strong>Hugging Face Transformers Course:</strong> https://github.com/huggingface/course</li>
-              <li><strong>Hugging Face Diffusers:</strong> https://huggingface.co/docs/diffusers/index</li>
-              <li><strong>Transformer Paper:</strong> https://arxiv.org/abs/1706.03762</li>
-            </ul>
-          </div>
-        </div>
-        <div class="grid two-col" style="margin-top:1.5rem;">
-          <div class="card">
-            <h3>LLM-Ops & Eval</h3>
-            <ul class="resource-list">
-              <li><strong>LLMOps Specialization (Duke):</strong> https://www.coursera.org/specializations/large-language-model-operations</li>
-              <li><strong>LangChain & LangSmith:</strong> https://python.langchain.com/docs/ and https://www.langchain.com/langsmith</li>
-              <li><strong>OpenAI Prompt/Safety Guides:</strong> https://platform.openai.com/docs/guides/prompt-engineering</li>
-              <li><strong>Anthropic Prompt Safety & Alignment:</strong> (search "Anthropic prompt engineering overview")</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Tooling & Extras</h3>
-            <ul class="resource-list">
-              <li><strong>Stable Baselines3 (RL):</strong> https://stable-baselines3.readthedocs.io/</li>
-              <li><strong>OpenAI Gym / Gymnasium:</strong> https://gymnasium.farama.org/</li>
-              <li><strong>GitHub for Portfolio:</strong> versioned code + README + CI</li>
-              <li><strong>Hugging Face Spaces:</strong> Deploy demos with Gradio</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <div class="footer">
-      <div>
-        <div><strong>Created by:</strong> Ashwin (customize your name/link)</div>
-        <div class="small">Drop this HTML as <code>index.html</code> in your GitHub Pages repo. Edit links or theme to match your branding.</div>
-      </div>
-      <div>
-        <div><span class="pill">Timeline</span> Weeks 1–6: Foundation / 7–14: LLM & Generative / 15–20: Ops / 21–24: Capstone</div>
-        <div class="small">Powered by your ambition. © 2025</div>
+      <div class="nav-actions">
+        <a class="nav-resume-btn" href="../index.html">← Portfolio</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          id="nav-toggle"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
     </div>
-  </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#part1">Part 1 — Deep Learning Foundations</a>
+      <a href="#part2">Part 2 — Transformers &amp; Post-Training</a>
+      <a href="#part3">Part 3 — Agentic AI, MCP &amp; Voice</a>
+      <a href="#part4">Part 4 — Observability, Eval &amp; Serving</a>
+      <a href="#capstone">Capstone Integration</a>
+      <a href="#resources">Canonical Resources</a>
+      <a href="../index.html">← Back to Portfolio</a>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="doc-hero">
+    <div class="container">
+      <div class="doc-breadcrumb">
+        <a href="../index.html">Portfolio</a>
+        <span>/</span>
+        <span>Study Plans</span>
+        <span>/</span>
+        <span>AI Systems Syllabus</span>
+      </div>
+      <h1 class="doc-title">AI Systems Engineering Syllabus</h1>
+      <p class="doc-lead">
+        A 24-week structured pathway from deep learning fundamentals and Transformer internals to
+        production agentic orchestration, MCP tool ecosystems, real-time voice pipelines, and
+        observable evaluation systems.
+      </p>
+      <div class="doc-meta-row">
+        <span class="tag">24 Weeks</span>
+        <span class="tag">4 Tracks</span>
+        <span class="tag">First Principles → Production</span>
+        <span class="tag">Companion: Transformers Note</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <div class="container doc-layout">
+      <!-- Sticky Sidebar TOC -->
+      <aside class="doc-toc" aria-label="Table of Contents">
+        <div class="doc-toc-title">Roadmap Sections</div>
+        <ol>
+          <li><a href="#part1">01 · Foundations (W1–6)</a></li>
+          <li><a href="#part2">02 · Transformers &amp; LLMs (W7–13)</a></li>
+          <li><a href="#part3">03 · Agentic &amp; Voice AI (W14–19)</a></li>
+          <li><a href="#part4">04 · Observability &amp; Eval (W20–24)</a></li>
+          <li><a href="#capstone">05 · Capstone Architecture</a></li>
+          <li><a href="#resources">06 · Canonical Resources</a></li>
+        </ol>
+      </aside>
+
+      <div class="doc-content">
+        <!-- Part 1 -->
+        <section class="doc-section" id="part1">
+          <div class="doc-section-head">
+            <h2>Part 1 — Deep Learning &amp; Mathematical Foundations</h2>
+            <span class="doc-part-tag">Weeks 01–06</span>
+          </div>
+          <p>
+            Build intuition for gradients, matrix calculus, optimization dynamics, and sequence
+            modeling before touching high-level LLM abstractions. Every production debugging task—from
+            vanishing signals to quantized precision drift—traces back to these mechanics.
+          </p>
+
+          <div class="doc-callout">
+            <strong>Goal:</strong> Implement autograd, an MLP, a ConvNet, and an autoregressive
+            sequence model in pure NumPy / PyTorch without black-box wrappers.
+          </div>
+
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Week</th>
+                  <th>Core Focus</th>
+                  <th>Hands-On Deliverable</th>
+                  <th>Reference</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="week-cell">Week 01</td>
+                  <td>Vectorized Python, NumPy, probability &amp; linear algebra</td>
+                  <td>Data normalization pipeline + closed-form &amp; GD regression</td>
+                  <td><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Google ML Crash Course</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 02</td>
+                  <td>Computational graphs, chain rule &amp; backpropagation</td>
+                  <td>Scalar/tensor micrograd engine verified against PyTorch</td>
+                  <td><a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Karpathy: Zero to Hero</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 03</td>
+                  <td>Activations (ReLU, GELU, SiLU) &amp; weight initialization</td>
+                  <td>Activation histogram &amp; gradient norm ablation on deep MLPs</td>
+                  <td><a href="http://neuralnetworksanddeeplearning.com/" target="_blank" rel="noopener">Nielsen’s Deep Learning Book</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 04</td>
+                  <td>Optimizers (SGD, AdamW), LR schedules &amp; regularization</td>
+                  <td>Cosine warmup + weight decay experiment on tabular/vision set</td>
+                  <td><a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener">PyTorch Optimization Docs</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 05</td>
+                  <td>CNNs, residual connections &amp; normalization (Batch/Layer/RMS)</td>
+                  <td>Small ResNet classifier on CIFAR-10 with mixed precision</td>
+                  <td><a href="https://cs231n.github.io/" target="_blank" rel="noopener">Stanford CS231n Notes</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 06</td>
+                  <td>RNNs, LSTMs &amp; sequential bottleneck analysis</td>
+                  <td>Character-level bigram &amp; LSTM language model + perplexity log</td>
+                  <td><a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Karpathy: makemore Series</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Part 2 -->
+        <section class="doc-section" id="part2">
+          <div class="doc-section-head">
+            <h2>Part 2 — Transformers, Post-Training &amp; Inference</h2>
+            <span class="doc-part-tag">Weeks 07–13</span>
+          </div>
+          <p>
+            Move from classic sequence models to modern decoder-only and encoder architectures.
+            Understand the exact linear algebra behind attention, rotary embeddings, alignment,
+            and memory-bound decoding.
+          </p>
+
+          <div class="doc-callout">
+            <strong>Companion Note:</strong> Pair Weeks 07–13 with
+            <a href="../learnings/transformers.html">Transformers: A Mathematical Approach</a> for
+            full derivations of Scaled Dot-Product Attention, RoPE, RMSNorm/SwiGLU, and PyTorch code.
+          </div>
+
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Week</th>
+                  <th>Core Focus</th>
+                  <th>Hands-On Deliverable</th>
+                  <th>Reference</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="week-cell">Week 07</td>
+                  <td>Subword tokenization (BPE, Unigram) &amp; embedding spaces</td>
+                  <td>Train a byte-level BPE tokenizer from scratch &amp; inspect merges</td>
+                  <td><a href="https://huggingface.co/learn/llm-course" target="_blank" rel="noopener">Hugging Face LLM Course</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 08</td>
+                  <td>Self-attention, causal masking &amp; Multi-Head Attention</td>
+                  <td>Build a minimal GPT-style Transformer block in PyTorch</td>
+                  <td><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al. (2017)</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 09</td>
+                  <td>Modern LLM internals: RoPE, RMSNorm, SwiGLU &amp; GQA</td>
+                  <td>Upgrade GPT block to LLaMA-style block with KV caching</td>
+                  <td><a href="../learnings/transformers.html">Transformers Study Note</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 10</td>
+                  <td>Pretraining objectives, scaling laws &amp; Mixture-of-Experts</td>
+                  <td>Token-budget calculation &amp; Chinchilla compute/data trade-off sheet</td>
+                  <td><a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Chinchilla Scaling Laws</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 11</td>
+                  <td>SFT &amp; parameter-efficient tuning (LoRA / QLoRA)</td>
+                  <td>LoRA fine-tune an open 7B/8B model on structured instruction data</td>
+                  <td><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA Paper (Hu et al.)</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 12</td>
+                  <td>Post-training alignment: RLHF, DPO &amp; verifiable RL (GRPO)</td>
+                  <td>Run a small DPO preference experiment &amp; inspect KL divergence</td>
+                  <td><a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">DPO Paper (Rafailov et al.)</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 13</td>
+                  <td>Inference optimization: FlashAttention, PagedAttention, INT4/FP8</td>
+                  <td>Benchmark TTFT &amp; tokens/s across quantized serving configs</td>
+                  <td><a href="https://docs.vllm.ai/" target="_blank" rel="noopener">vLLM Documentation</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Part 3 -->
+        <section class="doc-section" id="part3">
+          <div class="doc-section-head">
+            <h2>Part 3 — Agentic AI, MCP, Semantic Layers &amp; Voice</h2>
+            <span class="doc-part-tag">Weeks 14–19</span>
+          </div>
+          <p>
+            Move from standalone model calls to reliable multi-step systems: deterministic schemas,
+            tool orchestration, Model Context Protocol governance, structured data querying, and
+            low-latency speech-to-speech pipelines.
+          </p>
+
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Week</th>
+                  <th>Core Focus</th>
+                  <th>Hands-On Deliverable</th>
+                  <th>Reference</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="week-cell">Week 14</td>
+                  <td>Structured outputs, JSON schemas &amp; reliable tool calling</td>
+                  <td>Typed tool router handling retries, validation &amp; partial failures</td>
+                  <td><a href="https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview" target="_blank" rel="noopener">Tool Use Patterns</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 15</td>
+                  <td>Agentic orchestration: sequential, parallel &amp; stateful graphs</td>
+                  <td>State-machine agent in LangGraph or Google ADK with checkpoints</td>
+                  <td><a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener">LangGraph Docs</a> / <a href="https://google.github.io/adk-docs/" target="_blank" rel="noopener">Google ADK</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 16</td>
+                  <td>Model Context Protocol (MCP), schema governance &amp; OAuth 2.0 + PKCE</td>
+                  <td>Build &amp; validate an authenticated MCP server with strict tool schemas</td>
+                  <td><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol Spec</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 17</td>
+                  <td>Hybrid RAG, reranking &amp; semantic retrieval evaluation</td>
+                  <td>BM25 + dense vector retriever with citation faithfulness checks</td>
+                  <td><a href="https://docs.vespa.ai/" target="_blank" rel="noopener">Vespa Retrieval Docs</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 18</td>
+                  <td>Semantic layers &amp; NL-to-Query (GraphQL, SQL, Cube / MetricFlow)</td>
+                  <td>Semantic metric definitions over PostgreSQL with NL-to-query guardrails</td>
+                  <td><a href="https://cube.dev/docs" target="_blank" rel="noopener">Cube Semantic Layer Docs</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 19</td>
+                  <td>Real-time Voice AI: STT/TTS streaming, turn detection &amp; code-switching</td>
+                  <td>Streaming voice loop measuring end-to-end audio latency &amp; language consistency</td>
+                  <td><a href="https://docs.livekit.io/agents/" target="_blank" rel="noopener">Real-Time Voice Agent Patterns</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Part 4 -->
+        <section class="doc-section" id="part4">
+          <div class="doc-section-head">
+            <h2>Part 4 — Observability, Evaluation &amp; Production Serving</h2>
+            <span class="doc-part-tag">Weeks 20–24</span>
+          </div>
+          <p>
+            Production AI systems fail silently without tracing, regression gates, and cost/latency
+            telemetry. Treat prompts, tool schemas, semantic layers, and voice stages as testable
+            software artifacts.
+          </p>
+
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Week</th>
+                  <th>Core Focus</th>
+                  <th>Hands-On Deliverable</th>
+                  <th>Reference</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="week-cell">Week 20</td>
+                  <td>Distributed tracing with OpenTelemetry, Langfuse &amp; LangSmith</td>
+                  <td>Instrument every LLM, retrieval &amp; MCP tool span with cost/latency tags</td>
+                  <td><a href="https://langfuse.com/docs" target="_blank" rel="noopener">Langfuse Docs</a> / <a href="https://opentelemetry.io/docs/" target="_blank" rel="noopener">OpenTelemetry</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 21</td>
+                  <td>Agent &amp; voice evaluation suites (accuracy, trajectory &amp; audio QA)</td>
+                  <td>CI eval harness testing tool selection, SQL/GraphQL validity &amp; STT/TTS WER</td>
+                  <td><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building Effective Agents</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 22</td>
+                  <td>Guardrails, prompt injection defense &amp; data/drift monitoring</td>
+                  <td>Schema validation + input/output policy checks + drift alerts</td>
+                  <td><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP Top 10 for LLMs</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 23</td>
+                  <td>Multi-provider routing, caching &amp; cost/latency optimization</td>
+                  <td>Router balancing fast/frontier models on AWS Bedrock / Azure AI Foundry</td>
+                  <td><a href="https://docs.aws.amazon.com/bedrock/" target="_blank" rel="noopener">AWS Bedrock Docs</a></td>
+                </tr>
+                <tr>
+                  <td class="week-cell">Week 24</td>
+                  <td>Containerized deployment &amp; high-concurrency load testing</td>
+                  <td>FastAPI service on Docker/Kubernetes with concurrency &amp; P95 latency report</td>
+                  <td><a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener">FastAPI</a> / <a href="https://locust.io/" target="_blank" rel="noopener">Locust Load Testing</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Capstone -->
+        <section class="doc-section" id="capstone">
+          <div class="doc-section-head">
+            <h2>Capstone — Production Integration Blueprint</h2>
+            <span class="doc-part-tag">End-to-End</span>
+          </div>
+          <p>
+            Combine Tracks 1–4 into one observable, testable system with real failure handling and
+            benchmark numbers rather than a thin notebook demo:
+          </p>
+          <div class="doc-grid-two">
+            <div class="doc-subcard">
+              <h3>Option A · Observable MCP Agent + Semantic Analytics</h3>
+              <ul>
+                <li>FastAPI orchestrator using LangGraph or Google ADK with parallel tool execution.</li>
+                <li>Authenticated MCP server (OAuth 2.0 + PKCE) plus semantic layer over PostgreSQL.</li>
+                <li>OpenTelemetry + Langfuse trace spans with automated CI regression evals.</li>
+              </ul>
+            </div>
+            <div class="doc-subcard">
+              <h3>Option B · Low-Latency Multilingual Voice Assistant</h3>
+              <ul>
+                <li>Streaming STT → LLM tool orchestrator → streaming TTS pipeline.</li>
+                <li>Language-consistency &amp; code-switching evaluation harness across utterances.</li>
+                <li>High-concurrency audio load test measuring P50/P95 turn latency.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Canonical Resources -->
+        <section class="doc-section" id="resources">
+          <div class="doc-section-head">
+            <h2>Canonical References &amp; Tooling</h2>
+            <span class="doc-part-tag">Curated</span>
+          </div>
+
+          <div class="doc-grid-two">
+            <div class="doc-subcard">
+              <h3>Foundations &amp; Transformers</h3>
+              <ul>
+                <li><a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Andrej Karpathy — Neural Networks: Zero to Hero</a></li>
+                <li><a href="http://neuralnetworksanddeeplearning.com/" target="_blank" rel="noopener">Michael Nielsen — Neural Networks and Deep Learning</a></li>
+                <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need (Vaswani et al., 2017)</a></li>
+                <li><a href="https://huggingface.co/learn/llm-course" target="_blank" rel="noopener">Hugging Face LLM Course</a></li>
+              </ul>
+            </div>
+
+            <div class="doc-subcard">
+              <h3>Post-Training &amp; Inference</h3>
+              <ul>
+                <li><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA: Low-Rank Adaptation of Large Language Models</a></li>
+                <li><a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">Direct Preference Optimization (DPO)</a></li>
+                <li><a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">FlashAttention (Dao et al.)</a></li>
+                <li><a href="https://docs.vllm.ai/" target="_blank" rel="noopener">vLLM &amp; PagedAttention Documentation</a></li>
+              </ul>
+            </div>
+
+            <div class="doc-subcard">
+              <h3>Agentic Orchestration &amp; Protocols</h3>
+              <ul>
+                <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol (MCP) Specification</a></li>
+                <li><a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener">LangGraph Documentation</a></li>
+                <li><a href="https://google.github.io/adk-docs/" target="_blank" rel="noopener">Google Agent Development Kit (ADK)</a></li>
+                <li><a href="https://cube.dev/docs" target="_blank" rel="noopener">Cube Semantic Layer Documentation</a></li>
+              </ul>
+            </div>
+
+            <div class="doc-subcard">
+              <h3>Observability, Eval &amp; Serving</h3>
+              <ul>
+                <li><a href="https://opentelemetry.io/docs/" target="_blank" rel="noopener">OpenTelemetry Documentation</a></li>
+                <li><a href="https://langfuse.com/docs" target="_blank" rel="noopener">Langfuse Tracing &amp; Evaluation</a></li>
+                <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic — Building Effective Agents</a></li>
+                <li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>© 2026 Ashwin Koodathil · AI Systems Engineering Syllabus</span>
+        <span><a href="../index.html" style="color: #93c5fd;">← Back to Portfolio</a> · <a href="../learnings/transformers.html" style="color: #93c5fd;">Transformers Note →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('nav-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (toggle && mobileMenu) {
+        toggle.addEventListener('click', function () {
+          const isOpen = mobileMenu.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const tocLinks = Array.from(document.querySelectorAll('.doc-toc a'));
+      const sections = tocLinks
+        .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const id = '#' + entry.target.id;
+            tocLinks.forEach(function (link) {
+              link.classList.toggle('active', link.getAttribute('href') === id);
+            });
+          });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+        sections.forEach(function (s) { observer.observe(s); });
+      }
+    })();
+  </script>
 </body>
 </html>

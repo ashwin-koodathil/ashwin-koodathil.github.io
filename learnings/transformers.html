@@ -2,509 +2,740 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Transformers - A Mathematical Approach | Ashwin Koodathil</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transformers: A Mathematical Approach — Ashwin Koodathil</title>
+  <meta
+    name="description"
+    content="First-principles mathematical and implementation notes on Transformers: scaled dot-product attention, RoPE, RMSNorm, SwiGLU, GQA/MLA, post-training, and serving."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314171c'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='14' font-weight='700'%3EAK%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="../style.css" />
-  <!-- MathJax for equations -->
   <script>
-    window.MathJax = { tex: {inlineMath: [['$','$'], ['\\(','\\)']]}};
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  <style>
-    .toc { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 16px; max-width: 320px; position: sticky; top: 20px; height: fit-content; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
-    .toc h3 { margin-bottom: 8px; }
-    .toc ol { margin-left: 18px; }
-    .grid { display: grid; grid-template-columns: 280px minmax(0, 740px); gap: 24px; align-items: start; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
-    .section h2, .section h3 { margin-top: 24px; }
-    .badge { display:inline-block; border:1px solid #ddd; border-radius: 999px; padding: 2px 10px; font-size: 12px; margin-right: 6px; }
-    .code { background:#0f1522; color:#f3f7ff; padding:14px 16px; border-radius:12px; overflow:auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; }
-    .note { background:#fff; border-left:4px solid #6c63ff; padding:12px 14px; border-radius:8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-    .table { width:100%; border-collapse: collapse; overflow:hidden; border-radius:12px; }
-    .table th, .table td { border-bottom:1px solid #eee; padding:10px 12px; text-align:left; vertical-align: top; }
-    .table thead th { background:#fafafa; }
-    .pill { background:#eef4ff; color:#2b4cff; border-radius:8px; padding:2px 8px; font-size: 12px; }
-    .small { font-size: 0.95rem; color:#444; }
-    details { background:#fff; border:1px solid #eee; border-radius:10px; padding: 8px 12px; margin: 10px 0; }
-    summary { cursor:pointer; font-weight:600; }
-    .hero-sub { opacity:0.9; }
-    @media (max-width: 980px){ .grid{ grid-template-columns: 1fr; } .toc{ position:relative; top:auto; max-width:100%; } }
-  </style>
 </head>
-<body>
-  <header>
-    <div class="header-bg">
-      <h1>Transformers — A Mathematical, Hands‑On Study Note</h1>
-      <p class="hero-sub">From first principles to modern LLMs. Built for quick revisits and deep dives.</p>
-      <nav>
-        <a href="../index.html">← Back to Home</a>
-      </nav>
+<body class="doc-page">
+  <!-- Sticky Top Navigation -->
+  <nav class="site-nav" aria-label="Study note navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AK</span>
+        <span>Ashwin Koodathil</span>
+        <span class="brand-role">Learning Notes</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#foundations">Foundations</a></li>
+        <li><a href="#math">Attention &amp; Math</a></li>
+        <li><a href="#training">Training &amp; Scaling</a></li>
+        <li><a href="#examples">PyTorch Code</a></li>
+        <li><a href="#model-zoo">Architectures</a></li>
+        <li><a href="#cheatsheet">Cheat Sheet</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="nav-resume-btn" href="../index.html">← Portfolio</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          id="nav-toggle"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#foundations">Part I — Foundations</a>
+      <a href="#math">Part II — Attention &amp; RoPE</a>
+      <a href="#blocks">Part II — RMSNorm, SwiGLU &amp; GQA</a>
+      <a href="#training">Part III — Training &amp; Alignment</a>
+      <a href="#scaling">Part III — Scaling &amp; Serving</a>
+      <a href="#examples">Part IV — PyTorch Implementations</a>
+      <a href="#model-zoo">Part V — Model Families</a>
+      <a href="#cheatsheet">Cheat Sheet &amp; References</a>
+      <a href="../index.html">← Back to Portfolio</a>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="doc-hero">
+    <div class="container">
+      <div class="doc-breadcrumb">
+        <a href="../index.html">Portfolio</a>
+        <span>/</span>
+        <a href="index.html">Learning Notes</a>
+        <span>/</span>
+        <span>Transformers</span>
+      </div>
+      <h1 class="doc-title">Transformers — A Mathematical, First-Principles Study Note</h1>
+      <p class="doc-lead">
+        From the original 2017 attention mechanism to modern LLM building blocks: variance scaling,
+        RoPE, RMSNorm, SwiGLU, GQA/MLA, post-training alignment, KV-cached decoding, and clean PyTorch code.
+      </p>
+      <div class="doc-meta-row">
+        <span class="tag">MathJax</span>
+        <span class="tag">PyTorch</span>
+        <span class="tag">Attention · RoPE · GQA</span>
+        <span class="tag">KV Cache &amp; Serving</span>
+      </div>
     </div>
   </header>
 
-  <main class="container grid">
-    <!-- TABLE OF CONTENTS -->
-    <aside class="toc" aria-label="Table of Contents">
-      <h3>Table of Contents</h3>
-      <ol>
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#prereqs">Prerequisites</a></li>
-        <li><a href="#foundations">Part I — Foundations & Intuition</a></li>
-        <li><a href="#math">Part II — Core Math: Attention</a></li>
-        <li><a href="#blocks">Part II — Building Blocks</a></li>
-        <li><a href="#training">Part II — Objectives & Training</a></li>
-        <li><a href="#posttrain">Part II — Post-Training (SFT/RLHF/DPO)</a></li>
-        <li><a href="#finetune">Part II — Fine-Tuning & PEFT (LoRA/QLoRA)</a></li>
-        <li><a href="#tokenization">Part II — Tokenization</a></li>
-        <li><a href="#scaling">Part II — Scaling & Efficiency</a></li>
-        <li><a href="#inference">Part II — Inference & Serving</a></li>
-        <li><a href="#examples">Part IV — Code Examples</a></li>
-        <li><a href="#model-zoo">Part III — Model Zoo & Architectures</a></li>
-        <li><a href="#model-matrix">Part III — Model Comparison Matrix</a></li>
-        <li><a href="#rag">RAG Integration</a></li>
-        <li><a href="#eval">Evaluation & GPT Case Study</a></li>
-        <li><a href="#cheatsheet">Cheat Sheet</a></li>
-        <li><a href="#refs">References</a></li>
-      </ol>
-    </aside>
-    
+  <main class="doc-main">
+    <div class="container doc-layout">
+      <!-- Sticky Sidebar TOC -->
+      <aside class="doc-toc" aria-label="Table of Contents">
+        <div class="doc-toc-title">Contents</div>
+        <ol>
+          <li><a href="#overview">Overview &amp; Prerequisites</a></li>
+          <li><a href="#foundations">I · Foundations &amp; Recurrence</a></li>
+          <li><a href="#math">II · Scaled Dot-Product Attention</a></li>
+          <li><a href="#blocks">II · MHA, GQA, MLA &amp; RoPE</a></li>
+          <li><a href="#norms">II · RMSNorm, SwiGLU &amp; Residual Order</a></li>
+          <li><a href="#training">III · Training &amp; Tokenization</a></li>
+          <li><a href="#posttrain">III · Post-Training &amp; PEFT</a></li>
+          <li><a href="#scaling">III · Scaling, MoE &amp; Serving</a></li>
+          <li><a href="#rag">III · RAG &amp; Evaluation</a></li>
+          <li><a href="#examples">IV · PyTorch Implementations</a></li>
+          <li><a href="#model-zoo">V · Model Families &amp; Matrix</a></li>
+          <li><a href="#cheatsheet">Cheat Sheet &amp; References</a></li>
+        </ol>
+      </aside>
 
-    <section>
-      <!-- OVERVIEW -->
-      <section class="section" id="overview">
-        <h2>Overview</h2>
-        <p>
-          This note is a deep dive into the Transformer architecture through a mathematical lens. 
-          We draw on <em>Attention Is All You Need</em> (Vaswani et al., 2017) and your provided study guide outline (intuition → math → implementations),
-          then connect it to today’s large language models (LLMs).
-        </p>
-      </section>
-
-      <!-- PREREQUISITES -->
-      <section class="section" id="prereqs">
-        <h2>Prerequisites</h2>
-        <ul>
-          <li><span class="badge">Linear Algebra</span> vectors, matrices, dot products, eigendecomposition (basic)</li>
-          <li><span class="badge">Probability</span> random variables, expectations, softmax as a Gibbs distribution</li>
-          <li><span class="badge">Optimization</span> gradient descent, Adam/AdamW, learning‑rate schedulers</li>
-          <li><span class="badge">Neural Nets</span> embeddings, residual connections, normalization, dropout</li>
-          <li><span class="badge">Text Basics</span> tokenization (BPE/WordPiece/Unigram), subword vocabularies</li>
-        </ul>
-        <details><summary>Quick refresher: softmax & cross‑entropy</summary>
-          <div class="small">
-            Softmax: $\mathrm{softmax}(z)_i = \frac{e^{z_i}}{\sum_j e^{z_j}}$. Cross‑entropy for target $y$ and logits $z$: $\mathcal{L} = -\sum_i y_i \log \mathrm{softmax}(z)_i$.
+      <div class="doc-content">
+        <!-- OVERVIEW & PREREQS -->
+        <section class="doc-section" id="overview">
+          <div class="doc-section-head">
+            <h2>Overview &amp; Prerequisites</h2>
+            <span class="doc-part-tag">Primer</span>
           </div>
-        </details>
-      </section>
-
-      <!-- FOUNDATIONS -->
-      <section class="section" id="foundations">
-        <h2>Part I — Foundational Concepts & Intuition</h2>
-        <h3>1.1 What is a Transformer? Why the name?</h3>
-        <p>
-          A <em>Transformer</em> is a neural architecture for mapping an input sequence to an output sequence (e.g., translation). The term reflects
-          sequence <em>transformation</em>, not electrical induction. The breakthrough insight: ditch recurrence; rely on <strong>attention</strong> to relate tokens.
-        </p>
-        <h3>1.2 Why not RNNs/LSTMs?</h3>
-        <p>
-          RNNs pass information step‑by‑step; LSTMs help with gates but remain sequential. Transformers let each token look at <em>all</em> tokens in parallel
-          via attention, removing the training bottleneck and improving long‑range reasoning.
-        </p>
-        <h3>1.3 Core Principle: Attention & Parallel Access</h3>
-        <p>
-          Self‑attention gives each token direct, content‑based access to other tokens. One layer can aggregate global context in a single hop. The trade‑off
-          is quadratic cost in sequence length per layer, later mitigated by sparse/linear attention and FlashAttention.
-        </p>
-        <h3>RNN vs LSTM vs Transformer</h3>
-        <table class="table">
-          <thead><tr><th>Feature</th><th>RNN</th><th>LSTM</th><th>Transformer</th></tr></thead>
-          <tbody>
-            <tr><td>Processing</td><td>Sequential</td><td>Sequential (gated)</td><td>Parallel per layer</td></tr>
-            <tr><td>Dependency Range</td><td>Short (vanishing grads)</td><td>Longer</td><td>Long (global attention)</td></tr>
-            <tr><td>Train Throughput</td><td>Low</td><td>Low‑ish</td><td>High (GPU‑friendly)</td></tr>
-            <tr><td>Per‑layer Complexity</td><td>$\mathcal{O}(n)$</td><td>$\mathcal{O}(n)$</td><td>$\mathcal{O}(n^2)$ attention</td></tr>
-            <tr><td>Modern Use</td><td>Niche</td><td>Niche</td><td>Dominant</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- MATH -->
-      <section class="section" id="math">
-        <h2>Part II — Core Math: Scaled Dot‑Product Attention</h2>
-        <p>Given input matrix $X \in \mathbb{R}^{n\times d}$, project to queries, keys, values:</p>
-        <p>$Q = XW_Q,\; K = XW_K,\; V = XW_V$ where $W_Q, W_K, W_V \in \mathbb{R}^{d\times d_k}$.</p>
-        <p>Attention weights and output:</p>
-        <p>
-          $A = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}} + M\right)$, &nbsp; $\mathrm{Attn}(Q,K,V) = AV$.
-        </p>
-        <p class="small">
-          $M$ is a mask (e.g., $-\infty$ on disallowed positions for causal decoding). The $\sqrt{d_k}$ term prevents overly peaky softmax when dimensions grow.
-        </p>
-      </section>
-
-      <!-- BLOCKS -->
-      <section class="section" id="blocks">
-        <h2>Part II — Building Blocks</h2>
-        <h3>1) Multi‑Head Attention (MHA)</h3>
-        <p>
-          Split $d$ into $h$ heads of size $d_h$. Compute attention per head, then concatenate and project:
-          $\mathrm{MHA}(X)= \mathrm{Concat}(\text{head}_1,\ldots,\text{head}_h)W_O$.
-        </p>
-        <h3>2) Positional Information</h3>
-        <ul>
-          <li><strong>Sinusoidal</strong> (original): $PE_{pos,2i}=\sin\!\big(pos/10000^{2i/d}\big)$, $PE_{pos,2i+1}=\cos(\cdot)$</li>
-          <li><strong>Learned</strong>: pos‑embeddings are parameters</li>
-          <li><strong>Rotary (RoPE)</strong>: rotates $Q,K$ in complex plane; preserves relative offsets</li>
-        </ul>
-        <h3>3) Feed‑Forward Network (FFN)</h3>
-        <p>Position‑wise MLP applied to each token: $\mathrm{FFN}(x)=\sigma(xW_1+b_1)W_2+b_2$. Often uses GELU and expansion ratio $\approx 4$.</p>
-        <h3>4) Residuals & (Pre)Norm</h3>
-        <p>Modern stacks prefer <strong>Pre‑Norm</strong>: $x\!\leftarrow\! x+\mathrm{MHA}(\mathrm{LN}(x))$; then $x\!\leftarrow\! x+\mathrm{FFN}(\mathrm{LN}(x))$ for training stability.</p>
-        <h3>5) Encoder / Decoder Patterns</h3>
-        <ul>
-          <li><span class="pill">Encoder‑Only</span> (e.g., BERT): bidirectional self‑attention for understanding tasks.</li>
-          <li><span class="pill">Decoder‑Only</span> (e.g., GPT): causal self‑attention for generation.</li>
-          <li><span class="pill">Encoder‑Decoder</span> (e.g., T5): encoder builds representation; decoder attends to encoder via cross‑attention.</li>
-        </ul>
-        <h3>6) Masking</h3>
-        <p><strong>Causal masks</strong> prevent looking ahead ($j>i$); <strong>padding masks</strong> ignore empty tokens.</p>
-      </section>
-
-      <!-- TRAINING -->
-      <section class="section" id="training">
-        <h2>Part II — Objectives & Training</h2>
-        <ul>
-          <li><strong>CLM</strong> (Causal LM): predict next token. Loss: cross‑entropy over vocabulary.</li>
-          <li><strong>MLM</strong> (Masked LM): mask random tokens; predict the originals (BERT).</li>
-          <li><strong>Seq2Seq</strong>: teacher‑forced decoding conditioned on encoder outputs (T5, translation).</li>
-        </ul>
-        <details><summary>Optimization tips</summary>
-          <ul class="small">
-            <li>Use <strong>AdamW</strong> with weight decay; <strong>cosine</strong> or <strong>linear</strong> warmup/decay LR schedules.</li>
-            <li><strong>BF16</strong>/FP16 mixed precision for throughput; gradient clipping to tame spikes.</li>
-            <li>Batch by <em>tokens</em> (not sequences) to maximize utilization; use gradient accumulation.</li>
+          <p>
+            This study note dissects the Transformer architecture from first principles—starting
+            from <em>Attention Is All You Need</em> (Vaswani et al., 2017) and extending to the
+            modern architectural conventions used in contemporary large language models.
+          </p>
+          <ul>
+            <li><strong>Linear Algebra:</strong> matrix multiplication, dot products, orthogonal rotations, rank &amp; low-rank projections.</li>
+            <li><strong>Probability &amp; Information Theory:</strong> variance propagation, Gibbs/softmax distributions, cross-entropy &amp; KL divergence.</li>
+            <li><strong>Optimization:</strong> AdamW, cosine learning-rate warmup/decay, mixed precision (BF16/FP16), gradient clipping.</li>
           </ul>
-        </details>
-      </section>
-      <!-- POST TRAINING -->
-      <section class="section" id="posttrain">
-        <h2>Part II — Post-Training (Alignment)</h2>
-        <ul>
-          <li><strong>SFT</strong> (Supervised Fine-Tuning): train on instruction → response pairs.</li>
-          <li><strong>RLHF</strong>: learn a reward model from human preference rankings; optimize the policy.</li>
-          <li><strong>DPO</strong>: direct preference optimization (simplifies RLHF by skipping an explicit reward model).</li>
-          <li><strong>Safety</strong>: refusal policy tuning, content filters, red-teaming datasets.</li>
-        </ul>
-      </section>
-      <!-- FINE TUNING -->
-      <section class="section" id="finetune">
-        <h2>Part II — Fine-Tuning & PEFT</h2>
-        <ul>
-          <li><strong>Full fine-tune</strong>: update all weights (best quality, highest cost).</li>
-          <li><strong>PEFT</strong>: <em>LoRA</em> (low-rank adapters), <em>QLoRA</em> (4-bit base + LoRA), prompt-tuning/IA3.</li>
-          <li>Great for domain adaptation and on-prem/edge constraints.</li>
-        </ul>
-      </section>
-      <!-- TOKENIZATION -->
-      <section class="section" id="tokenization">
-        <h2>Part II — Tokenization</h2>
-        <p>Subword tokenizers balance vocab size and OOV handling.</p>
-        <ul>
-          <li><strong>BPE</strong>: merges frequent character pairs.</li>
-          <li><strong>WordPiece</strong>: probabilistic merges; used in BERT family.</li>
-          <li><strong>Unigram LM</strong>: probabilistic subword inventory (SentencePiece).</li>
-        </ul>
-        <details><summary>Tiny BPE sketch (conceptual)</summary>
-          <pre class="code"><code># Pseudocode: learn merges by frequency
-      vocab = {"l o w":5, "l o w e r":2, "n e w e s t":6}
-      for step in range(K):
-          pair = most_frequent_bigram(vocab)
-          merge(pair)  # replace occurrences of 'a b' with 'ab'
-      </code></pre>
-        </details>
-      </section>
-      
-      <!-- SCALING & EFFICIENCY -->
-      <section class="section" id="scaling">
-        <h2>Part II — Scaling & Efficiency</h2>
-        <ul>
-          <li><strong>Complexity</strong>: vanilla attention is $\mathcal{O}(n^2)$ in sequence length.</li>
-          <li><strong>KV caching (decoder‑only)</strong>: cache keys/values from prior tokens to avoid recomputation during autoregressive generation; essential for chat.</li>
-          <li><strong>FlashAttention</strong>: IO‑aware tiled attention; reduces memory movement, exact output.</li>
-          <li><strong>Sparse / Linear</strong> variants: Longformer/BigBird (sparse), Performer (kernel), Linformer (low‑rank).</li>
-          <li><strong>MoE</strong> (Mixture‑of‑Experts): route tokens to expert FFNs; more parameters, similar compute (e.g., Switch, Mixtral).</li>
-          <li><strong>Scaling laws</strong>: balance model size, data size, and training compute (Chinchilla‑style insights).</li>
-        </ul>
-      </section>
-      <!-- INFERENCE -->
-      <section class="section" id="inference">
-        <h2>Part II — Inference & Serving</h2>
-        <ul>
-          <li><strong>Grouped/Multi-Query Attention</strong>: share K/V across heads to reduce memory bandwidth.</li>
-          <li><strong>Paged attention & prefix caching</strong>: memory-efficient long-context serving.</li>
-          <li><strong>Speculative decoding</strong>: draft with a small model; verify with the large model.</li>
-          <li><strong>Quantization</strong>: 8/4-bit (INT8/INT4/FP4/NF4) for throughput/cost.</li>
-          <li><strong>Parallelism</strong>: tensor/sequence/pipeline; compiler backends (e.g., TorchInductor/XLA).</li>
-        </ul>
-      </section>
-      
-      <!-- CODE EXAMPLES -->
-      <section class="section" id="examples">
-        <h2>Part IV — Code Examples</h2>
-        <h3>1) Minimal Scaled Dot‑Product Attention (PyTorch)</h3>
-        <pre class="code"><code>import torch
+          <details class="doc-details">
+            <summary>Quick refresher: Softmax &amp; Cross-Entropy</summary>
+            <p>
+              For logits $z \in \mathbb{R}^V$ and one-hot (or smoothed) target distribution $y$:
+            </p>
+            <div class="math-block">
+              $$\mathrm{softmax}(z)_i = \frac{e^{z_i - \max_j z_j}}{\sum_j e^{z_j - \max_j z_j}}, \qquad \mathcal{L}_{\text{CE}}(y, z) = -\sum_{i=1}^V y_i \log \mathrm{softmax}(z)_i$$
+            </div>
+            <p class="doc-note-small">Subtracting $\max_j z_j$ leaves the probabilities unchanged while preventing floating-point overflow.</p>
+          </details>
+        </section>
+
+        <!-- PART I: FOUNDATIONS -->
+        <section class="doc-section" id="foundations">
+          <div class="doc-section-head">
+            <h2>Part I — Foundations &amp; Why Attention Won</h2>
+            <span class="doc-part-tag">Part I</span>
+          </div>
+          <h3>1.1 Sequence Modeling Beyond Recurrence</h3>
+          <p>
+            Recurrent models (RNNs, LSTMs, GRUs) compute state $h_t = f(h_{t-1}, x_t)$ sequentially.
+            Token $t$ cannot be processed until step $t-1$ completes, creating an $\mathcal{O}(n)$
+            sequential dependency path that limits GPU parallelism during training and degrades
+            gradient propagation across long spans.
+          </p>
+          <p>
+            Self-attention removes recurrence across sequence steps. Every token projects into
+            queries, keys, and values simultaneously, yielding an $\mathcal{O}(1)$ maximum path
+            length between any two positions in a single layer—trading quadratic $\mathcal{O}(n^2)$
+            attention compute in training for massive hardware parallelism.
+          </p>
+
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>RNN / LSTM</th>
+                  <th>Transformer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Training Parallelism</td>
+                  <td>Sequential across time $t=1\ldots n$</td>
+                  <td>Fully parallel across sequence tokens</td>
+                </tr>
+                <tr>
+                  <td>Max Dependency Path</td>
+                  <td>$\mathcal{O}(n)$ steps between endpoints</td>
+                  <td>$\mathcal{O}(1)$ direct pairwise interaction</td>
+                </tr>
+                <tr>
+                  <td>Training Compute / Layer</td>
+                  <td>$\mathcal{O}(n \cdot d^2)$</td>
+                  <td>$\mathcal{O}(n^2 \cdot d + n \cdot d^2)$</td>
+                </tr>
+                <tr>
+                  <td>Autoregressive Decode State</td>
+                  <td>Fixed-size hidden state $h_t$</td>
+                  <td>Growing KV cache (mitigated via GQA/MLA)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PART II: CORE MATH -->
+        <section class="doc-section" id="math">
+          <div class="doc-section-head">
+            <h2>Part II — Scaled Dot-Product Attention</h2>
+            <span class="doc-part-tag">Core Math</span>
+          </div>
+          <p>
+            Given token embeddings $X \in \mathbb{R}^{n \times d}$, project linearly into queries,
+            keys, and values:
+          </p>
+          <div class="math-block">
+            $$Q = XW_Q \in \mathbb{R}^{n \times d_k}, \quad K = XW_K \in \mathbb{R}^{n \times d_k}, \quad V = XW_V \in \mathbb{R}^{n \times d_v}$$
+          </div>
+          <p>
+            Attention weights $A$ and output $\mathrm{Attn}(Q, K, V)$ are computed as:
+          </p>
+          <div class="math-block">
+            $$A = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}} + M\right) \in \mathbb{R}^{n \times n}, \qquad \mathrm{Attn}(Q, K, V) = AV \in \mathbb{R}^{n \times d_v}$$
+          </div>
+          <p>
+            where mask $M_{ij} = 0$ if token $i$ may attend to token $j$, and $M_{ij} = -\infty$
+            otherwise (for causal decoding, $M_{ij} = -\infty$ whenever $j &gt; i$).
+          </p>
+
+          <div class="doc-callout">
+            <strong>Why divide by $\sqrt{d_k}$?</strong> Suppose entries of $q, k \in \mathbb{R}^{d_k}$
+            are independent random variables with mean $0$ and variance $1$. Then their dot product
+            $q^\top k = \sum_{r=1}^{d_k} q_r k_r$ has mean $0$ and variance $d_k$. Without scaling,
+            large $d_k$ pushes dot products into extreme regions where $\mathrm{softmax}$ saturates
+            and gradients vanish; dividing by $\sqrt{d_k}$ restores $\mathrm{Var}(q^\top k / \sqrt{d_k}) = 1$.
+          </div>
+        </section>
+
+        <!-- PART II: HEADS & ROPE -->
+        <section class="doc-section" id="blocks">
+          <div class="doc-section-head">
+            <h2>Multi-Head Attention, GQA, MLA &amp; RoPE</h2>
+            <span class="doc-part-tag">Architecture</span>
+          </div>
+
+          <h3>1. Multi-Head, Multi-Query &amp; Grouped-Query Attention</h3>
+          <p>
+            Instead of computing a single attention map over all $d$ dimensions, Multi-Head
+            Attention (MHA) splits projections into $h$ subspaces of dimension $d_h = d / h$,
+            allowing distinct heads to track syntactic, positional, or semantic relationships in parallel:
+          </p>
+          <div class="math-block">
+            $$\mathrm{MHA}(X) = \mathrm{Concat}(\mathrm{head}_1, \ldots, \mathrm{head}_h)\, W_O, \qquad \mathrm{head}_i = \mathrm{Attn}(XW_Q^{(i)}, XW_K^{(i)}, XW_V^{(i)})$$
+          </div>
+          <p>
+            During autoregressive generation, storing keys and values for all $n$ past tokens across
+            $L$ layers consumes:
+          </p>
+          <div class="math-block">
+            $$\text{KV Cache Bytes} = 2 \cdot L \cdot n \cdot n_{\text{kv}} \cdot d_h \cdot b$$
+          </div>
+          <p>
+            where $b$ is bytes per element (e.g., $2$ bytes for BF16).
+          </p>
+          <ul>
+            <li><strong>MHA ($n_{\text{kv}} = h$):</strong> independent $K, V$ per query head; highest KV memory footprint.</li>
+            <li><strong>MQA ($n_{\text{kv}} = 1$):</strong> all $h$ query heads share one $K$ and $V$ head; minimal cache, slight quality loss.</li>
+            <li><strong>GQA ($1 &lt; n_{\text{kv}} &lt; h$):</strong> $h$ query heads divided into $n_{\text{kv}}$ groups sharing $K, V$; shrinks KV cache by $h / n_{\text{kv}}$ while preserving MHA quality (standard in LLaMA 3, Qwen, Mistral).</li>
+            <li><strong>MLA (Multi-Head Latent Attention):</strong> projects inputs into a compact shared low-rank KV latent vector $c_{\text{KV}} \in \mathbb{R}^{d_c}$ ($d_c \ll n_{\text{kv}} d_h$) and reconstructs $K, V$ via absorbed projections (DeepSeek-V2/V3).</li>
+          </ul>
+
+          <h3>2. Positional Encodings &amp; Rotary Position Embeddings (RoPE)</h3>
+          <p>
+            Pure self-attention is permutation-equivariant: shuffling tokens shuffles outputs identically.
+            Modern architectures encode position via <strong>RoPE</strong> rather than adding fixed vectors
+            to input embeddings.
+          </p>
+          <p>
+            RoPE partitions each $d_h$-dimensional query/key vector into $d_h/2$ 2D pairs and rotates
+            pair $i$ at token position $m$ by angle $m\theta_i$, where $\theta_i = 10000^{-2i/d_h}$ (or higher base frequencies like $500{,}000$ for long context):
+          </p>
+          <div class="math-block">
+            $$R_{\theta_i, m} = \begin{pmatrix} \cos(m\theta_i) &amp; -\sin(m\theta_i) \\ \sin(m\theta_i) &amp; \cos(m\theta_i) \end{pmatrix}$$
+          </div>
+          <p>
+            Because rotation matrices satisfy $R_{\theta, m}^\top R_{\theta, n} = R_{\theta, n - m}$,
+            the inner product between rotated query at position $m$ and rotated key at position $n$
+            depends <em>strictly on the relative offset $(n - m)$</em>:
+          </p>
+          <div class="math-block">
+            $$\langle R_{\Theta, m}\, q,\, R_{\Theta, n}\, k \rangle = q^\top R_{\Theta, m}^\top R_{\Theta, n}\, k = q^\top R_{\Theta, n-m}\, k$$
+          </div>
+        </section>
+
+        <!-- PART II: NORMS & FFN -->
+        <section class="doc-section" id="norms">
+          <div class="doc-section-head">
+            <h2>RMSNorm, SwiGLU &amp; Residual Ordering</h2>
+            <span class="doc-part-tag">Blocks</span>
+          </div>
+
+          <h3>1. Pre-Norm Residual Topology</h3>
+          <p>
+            Original Vaswani Transformers used Post-Norm ($x \leftarrow \mathrm{LN}(x + F(x))$), which
+            required careful warmup to avoid unstable gradients. Almost all modern LLMs use
+            <strong>Pre-Norm</strong>, keeping an unobstructed residual gradient highway from loss
+            directly to early layers:
+          </p>
+          <div class="math-block">
+            $$x \leftarrow x + \mathrm{Attn}(\mathrm{Norm}(x)), \qquad x \leftarrow x + \mathrm{FFN}(\mathrm{Norm}(x))$$
+          </div>
+
+          <h3>2. LayerNorm vs. RMSNorm</h3>
+          <p>
+            <strong>RMSNorm</strong> drops mean-centering and bias parameters from LayerNorm, normalizing
+            solely by root-mean-square magnitude (faster kernel execution with equivalent stability):
+          </p>
+          <div class="math-block">
+            $$\mathrm{RMSNorm}(x) = \frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^d x_i^2 + \epsilon}} \odot \gamma$$
+          </div>
+
+          <h3>3. Gated FFNs (SwiGLU)</h3>
+          <p>
+            Classic Transformers used a two-layer MLP with ReLU/GELU and expansion $d_{\text{ff}} = 4d$.
+            Modern architectures typically use <strong>SwiGLU</strong>, gating a linear projection with
+            $\mathrm{SiLU}(u) = u \cdot \sigma(u)$:
+          </p>
+          <div class="math-block">
+            $$\mathrm{SwiGLU}(x) = \big(\mathrm{SiLU}(xW_{\text{gate}}) \odot (xW_{\text{up}})\big) W_{\text{down}}$$
+          </div>
+          <p class="doc-note-small">
+            Because SwiGLU introduces three weight matrices instead of two, $d_{\text{ff}}$ is typically set to $\approx \frac{8}{3} d$ (rounded to a hardware-friendly multiple like 128 or 256) to match total parameter count.
+          </p>
+        </section>
+
+        <!-- PART III: TRAINING & TOKENIZATION -->
+        <section class="doc-section" id="training">
+          <div class="doc-section-head">
+            <h2>Part III — Pretraining Objectives &amp; Tokenization</h2>
+            <span class="doc-part-tag">Training</span>
+          </div>
+          <ul>
+            <li><strong>Causal Language Modeling (CLM):</strong> autoregressive next-token likelihood $\max \sum_t \log P(x_t \mid x_{&lt;t})$ using causal masks. Dominant for generative models, reasoning, and tool calling.</li>
+            <li><strong>Masked Language Modeling (MLM):</strong> bidirectional reconstruction of corrupted tokens (BERT/RoBERTa); widely used in embedding encoders and rerankers.</li>
+            <li><strong>Seq2Seq / Span Corruption:</strong> encoder representation paired with cross-attended decoder (T5, BART, Whisper-style audio encoders).</li>
+          </ul>
+
+          <h3>Subword Tokenization</h3>
+          <p>
+            Subword tokenizers keep vocabulary sizes tractable (typically 32k–128k+ tokens) without
+            suffering out-of-vocabulary failures:
+          </p>
+          <ul>
+            <li><strong>Byte-Level BPE:</strong> iteratively merges the highest-frequency adjacent byte/token pairs (GPT, LLaMA 3, Qwen).</li>
+            <li><strong>WordPiece / Unigram LM:</strong> probabilistic subword tokenization maximizing corpus likelihood (BERT, SentencePiece).</li>
+          </ul>
+          <details class="doc-details">
+            <summary>Training Stability &amp; Optimization Checklist</summary>
+            <ul>
+              <li><strong>Optimizer:</strong> AdamW ($\beta_1=0.9, \beta_2=0.95$, weight decay $0.1$) with linear warmup + cosine decay.</li>
+              <li><strong>Mixed Precision:</strong> BF16 activations/matmul with FP32 master weights and gradient norm clipping ($\|\nabla\|_2 \le 1.0$).</li>
+              <li><strong>Throughput:</strong> Pack sequences to constant token budget per micro-batch; avoid excessive padding waste.</li>
+            </ul>
+          </details>
+        </section>
+
+        <!-- PART III: POST TRAINING & PEFT -->
+        <section class="doc-section" id="posttrain">
+          <div class="doc-section-head">
+            <h2>Post-Training Alignment &amp; PEFT</h2>
+            <span class="doc-part-tag">Alignment</span>
+          </div>
+          <ul>
+            <li><strong>SFT (Supervised Fine-Tuning):</strong> trains on curated multi-turn instruction, tool-calling, and formatting trajectories.</li>
+            <li><strong>RLHF (PPO):</strong> fits a reward model on pairwise human preferences and optimizes policy with a KL penalty against the reference SFT policy.</li>
+            <li><strong>DPO (Direct Preference Optimization):</strong> reparameterizes the RLHF reward directly in terms of policy log-ratios, removing the separate reward model and online PPO loop.</li>
+            <li><strong>Verifiable-Reward RL (e.g., GRPO):</strong> optimizes reasoning and tool-use policies against deterministic verifiers (unit tests, math answers, schema validity) without requiring a learned reward model.</li>
+          </ul>
+          <p>
+            For domain adaptation under GPU memory constraints, <strong>LoRA</strong> freezes base weights $W_0$
+            and learns a low-rank update $W = W_0 + \frac{\alpha}{r} B A$ ($B \in \mathbb{R}^{d \times r}, A \in \mathbb{R}^{r \times k}, r \ll \min(d, k)$),
+            while <strong>QLoRA</strong> quantizes $W_0$ to 4-bit NF4 while backpropagating through BF16 adapters.
+          </p>
+        </section>
+
+        <!-- PART III: SCALING & SERVING -->
+        <section class="doc-section" id="scaling">
+          <div class="doc-section-head">
+            <h2>Scaling, MoE &amp; Inference Serving</h2>
+            <span class="doc-part-tag">Systems</span>
+          </div>
+          <ul>
+            <li><strong>Mixture-of-Experts (MoE):</strong> replaces dense FFN with $E$ expert FFNs and a learned router $G(x)$ activating only the top-$K$ experts per token: $y = \sum_{i \in \text{TopK}} p_i(x)\, E_i(x)$, decoupling parameter capacity from per-token FLOPs.</li>
+            <li><strong>FlashAttention:</strong> tiles $Q, K, V$ inside GPU SRAM and computes exact online softmax without materializing the $\mathcal{O}(n^2)$ attention matrix in HBM.</li>
+            <li><strong>Prefill vs. Decode Regimes:</strong> prefill processes prompt tokens in parallel (compute-bound); autoregressive decode emits one token at a time (memory-bandwidth-bound on weights + KV cache).</li>
+            <li><strong>Serving Optimizations:</strong> KV caching, continuous batching, <strong>PagedAttention</strong> (virtualized non-contiguous KV blocks), prefix caching for shared system prompts/tools, speculative decoding, and INT8/FP8/INT4 quantization.</li>
+          </ul>
+        </section>
+
+        <!-- PART III: RAG & EVAL -->
+        <section class="doc-section" id="rag">
+          <div class="doc-section-head">
+            <h2>Retrieval Grounding &amp; Evaluation</h2>
+            <span class="doc-part-tag">Evaluation</span>
+          </div>
+          <div class="doc-grid-two">
+            <div class="doc-subcard">
+              <h3>Hybrid Retrieval Pipeline</h3>
+              <ul>
+                <li>Chunking aligned to document structure + semantic boundaries.</li>
+                <li>Hybrid retrieval combining BM25 lexical matching and dense vector similarity (plus cross-encoder reranking).</li>
+                <li>Explicit source citations and context-window budget management.</li>
+              </ul>
+            </div>
+            <div class="doc-subcard">
+              <h3>Production Metrics</h3>
+              <ul>
+                <li><strong>Quality:</strong> Perplexity (LM), exact-match/F1, tool-schema validity, faithfulness, and trajectory success rate.</li>
+                <li><strong>Latency:</strong> Time-to-First-Token (TTFT), Inter-Token Latency (ITL), and end-to-end tool/voice turn P95.</li>
+                <li><strong>Cost:</strong> Prefix cache hit rate, tokens per resolved task, and model tier routing efficiency.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- PART IV: PYTORCH CODE EXAMPLES -->
+        <section class="doc-section" id="examples">
+          <div class="doc-section-head">
+            <h2>Part IV — PyTorch Reference Implementations</h2>
+            <span class="doc-part-tag">Code</span>
+          </div>
+
+          <h3>1. Causal Multi-Head Attention with KV Cache</h3>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span>mha_kv_cache.py</span>
+              <button class="code-copy-btn" type="button">Copy</button>
+            </div>
+            <pre class="doc-code"><code>import math
+import torch
 import torch.nn.functional as F
-
-def scaled_dot_product_attention(Q, K, V, mask=None):
-    d_k = Q.size(-1)
-    scores = (Q @ K.transpose(-2, -1)) / (d_k ** 0.5)
-    if mask is not None:
-        scores = scores.masked_fill(mask == 0, float('-inf'))
-    A = F.softmax(scores, dim=-1)
-    return A @ V
-
-B, T, d, h = 2, 8, 64, 4
-x = torch.randn(B, T, d)
-Wq = torch.nn.Linear(d, d, bias=False)
-Wk = torch.nn.Linear(d, d, bias=False)
-Wv = torch.nn.Linear(d, d, bias=False)
-Q, K, V = Wq(x), Wk(x), Wv(x)
-# split into heads
-Q = Q.view(B, T, h, d//h).transpose(1, 2)  # (B,h,T,d_h)
-K = K.view(B, T, h, d//h).transpose(1, 2)
-V = V.view(B, T, h, d//h).transpose(1, 2)
-attn_out = scaled_dot_product_attention(Q, K, V)  # (B,h,T,d_h)
-out = attn_out.transpose(1, 2).contiguous().view(B, T, d)</code></pre>
-
-        <h3>2) Tiny Transformer Block</h3>
-        <pre class="code"><code>import torch
 from torch import nn
 
-class TransformerBlock(nn.Module):
-    def __init__(self, d_model=256, n_heads=4, d_ff=1024, p_drop=0.1):
-        super().__init__()
-        self.ln1 = nn.LayerNorm(d_model)
-        self.attn = nn.MultiheadAttention(d_model, n_heads, batch_first=True)
-        self.ln2 = nn.LayerNorm(d_model)
-        self.ff = nn.Sequential(
-            nn.Linear(d_model, d_ff),
-            nn.GELU(),
-            nn.Linear(d_ff, d_model)
-        )
-        self.drop = nn.Dropout(p_drop)
 
-    def forward(self, x, attn_mask=None):
-        # Pre-Norm
-        a, _ = self.attn(self.ln1(x), self.ln1(x), self.ln1(x), attn_mask=attn_mask)
-        x = x + self.drop(a)
-        x = x + self.drop(self.ff(self.ln2(x)))
-        return x</code></pre>
-
-        <details><summary>3) Causal mask snippet</summary>
-          <pre class="code"><code>def causal_mask(T):
-    # 1 where allowed, 0 where masked
-    import torch
-    return torch.tril(torch.ones(T, T)).unsqueeze(0)  # (1,T,T)</code></pre>
-        </details>
-
-        <h3>4) Sinusoidal <code>PositionalEncoding</code></h3>
-        <pre class="code"><code>import torch, math
-from torch import nn
-
-class PositionalEncoding(nn.Module):
-    """Sinusoidal encoding added to token embeddings."""
-    def __init__(self, d_model: int, max_len: int = 10000):
-        super().__init__()
-        pe = torch.zeros(max_len, d_model)
-        position = torch.arange(0, max_len, dtype=torch.float).unsqueeze(1)
-        div_term = torch.exp(torch.arange(0, d_model, 2).float() * (-math.log(10000.0) / d_model))
-        pe[:, 0::2] = torch.sin(position * div_term)
-        pe[:, 1::2] = torch.cos(position * div_term)
-        self.register_buffer('pe', pe)  # not a parameter
-
-    def forward(self, x):  # x: (B, T, d_model)
-        T = x.size(1)
-        return x + self.pe[:T, :]
-</code></pre>
-
-        <h3>5) From‑scratch <code>MultiHeadAttention</code></h3>
-        <pre class="code"><code>import torch
-import torch.nn.functional as F
-from torch import nn
-
-class MultiHeadAttention(nn.Module):
+class CausalSelfAttention(nn.Module):
     def __init__(self, d_model: int, num_heads: int):
         super().__init__()
         assert d_model % num_heads == 0
         self.h = num_heads
         self.d_h = d_model // num_heads
-        self.qkv = nn.Linear(d_model, 3 * d_model)
-        self.proj = nn.Linear(d_model, d_model)
+        self.qkv = nn.Linear(d_model, 3 * d_model, bias=False)
+        self.proj = nn.Linear(d_model, d_model, bias=False)
 
-    def forward(self, x, mask=None):  # x: (B,T,d)
-        B, T, d = x.size()
-        qkv = self.qkv(x)  # (B,T,3d)
-        qkv = qkv.view(B, T, 3, self.h, self.d_h).permute(2,0,3,1,4)  # (3,B,h,T,d_h)
-        Q, K, V = qkv[0], qkv[1], qkv[2]
-        scores = (Q @ K.transpose(-2, -1)) / (self.d_h ** 0.5)  # (B,h,T,T)
-        if mask is not None:
-            scores = scores.masked_fill(mask == 0, float('-inf'))
-        A = F.softmax(scores, dim=-1)
-        H = A @ V  # (B,h,T,d_h)
-        H = H.transpose(1,2).contiguous().view(B, T, d)  # concat heads
-        return self.proj(H)
-</code></pre>
-      </section>
+    def forward(self, x: torch.Tensor, past_kv=None):
+        # x: (B, T_new, d_model)
+        B, T_new, d = x.size()
+        qkv = self.qkv(x).view(B, T_new, 3, self.h, self.d_h)
+        Q, K, V = qkv.permute(2, 0, 3, 1, 4).unbind(0)  # each: (B, h, T_new, d_h)
 
-      <!-- MODEL ZOO -->
-      <section class="section" id="model-zoo">
-        <h2>Part III — Model Zoo & Architectures</h2>
-        <h3>Architectural Spectrum</h3>
-        <table class="table">
-          <thead><tr><th>Architecture</th><th>Primary Use</th><th>Representative Models</th><th>Key Trait</th></tr></thead>
-          <tbody>
-            <tr><td>Encoder‑Decoder</td><td>Seq‑to‑Seq (translate, summarise)</td><td>Original Transformer, T5, BART</td><td>Cross‑attention from decoder to encoder</td></tr>
-            <tr><td>Encoder‑Only</td><td>Understanding, embeddings</td><td>BERT, RoBERTa</td><td>Bidirectional self‑attention</td></tr>
-            <tr><td>Decoder‑Only</td><td>Autoregressive generation</td><td>GPT family, LLaMA, Mistral/Mixtral, Gemma, Phi‑3</td><td>Causal masks + KV cache</td></tr>
-          </tbody>
-        </table>
+        if past_kv is not None:
+            past_k, past_v = past_kv
+            K = torch.cat([past_k, K], dim=2)  # (B, h, T_total, d_h)
+            V = torch.cat([past_v, V], dim=2)
 
-        <h3>Selected Families</h3>
-        <table class="table">
-          <thead>
-            <tr><th>Family</th><th>Type</th><th>Notable Traits</th><th>Typical Use</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>GPT (OpenAI)</td>
-              <td>Decoder‑only</td>
-              <td>Causal LM, strong instruction‑following via post‑training (SFT/RLHF)</td>
-              <td>General generation, agents, coding assistance</td>
-            </tr>
-            <tr>
-              <td>BERT</td>
-              <td>Encoder‑only</td>
-              <td>MLM pretraining; great for classification, retrieval encoders</td>
-              <td>NLP understanding, embeddings</td>
-            </tr>
-            <tr>
-              <td>T5</td>
-              <td>Encoder‑Decoder</td>
-              <td>"Text‑to‑Text" framing unifies tasks; span corruption pretraining</td>
-              <td>Seq2Seq tasks, translation, summarization</td>
-            </tr>
-            <tr>
-              <td>LLaMA / LLaMA‑2 / LLaMA‑3</td>
-              <td>Decoder‑only</td>
-              <td>Open weights (Meta), efficient training, strong small/medium models</td>
-              <td>Research, fine‑tuning, on‑prem deployments</td>
-            </tr>
-            <tr>
-              <td>Mistral / Mixtral (MoE)</td>
-              <td>Decoder‑only (MoE variants)</td>
-              <td>Sliding‑window attention; MoE routes to experts</td>
-              <td>Low‑latency apps, cost‑aware serving</td>
-            </tr>
-            <tr>
-              <td>Gemma</td>
-              <td>Decoder‑only</td>
-              <td>Google family, compact open models</td>
-              <td>Lightweight on‑device/server use</td>
-            </tr>
-            <tr>
-              <td>Phi‑2 / Phi‑3</td>
-              <td>Decoder‑only</td>
-              <td>Data curation focus; strong quality per parameter</td>
-              <td>Edge and constrained environments</td>
-            </tr>
-            <tr>
-              <td>ViT</td>
-              <td>Encoder‑only (vision)</td>
-              <td>Patches as tokens; attention over image patches</td>
-              <td>Image classification, vision backbones</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="small">Note: Exact parameter counts and training specifics vary by release; the tables highlight architecture patterns.</p>
-      </section>
-      <!-- MODEL MATRIX -->
-      <section class="section" id="model-matrix">
-        <h2>Part III — Model Comparison Matrix</h2>
-        <table class="table">
-          <thead>
-            <tr><th>Model</th><th>Type</th><th>Objective</th><th>Positions</th><th>Attention</th><th>Tokenizer</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>GPT (generic)</td><td>Decoder-only</td><td>CLM</td><td>Learned/RoPE variants</td><td>Multi-head; often MQA/GQA in serving</td><td>BPE-style</td></tr>
-            <tr><td>T5 (generic)</td><td>Enc-Dec</td><td>Seq2Seq (span corruption)</td><td>Relative position bias</td><td>Standard MHA</td><td>SentencePiece (Unigram)</td></tr>
-            <tr><td>LLaMA (generic)</td><td>Decoder-only</td><td>CLM</td><td>RoPE</td><td>GQA + Pre-Norm</td><td>SentencePiece</td></tr>
-            <tr><td>Mistral/Mixtral</td><td>Decoder-only</td><td>CLM</td><td>RoPE</td><td>Sliding-window / MoE experts</td><td>SentencePiece</td></tr>
-          </tbody>
-        </table>
-        <p class="small">High-level traits; exact choices vary by release/version.</p>
-      </section>
-      <!-- RAG -->
-      <section class="section" id="rag">
-        <h2>RAG Integration (Retriever-Augmented Generation)</h2>
-        <p>Blend retrieval with generation to ground answers in your data.</p>
-        <ul>
-          <li><strong>Index</strong>: chunk docs; embed with a strong encoder.</li>
-          <li><strong>Retrieve</strong>: top-k semantic search (optionally + BM25 hybrid).</li>
-          <li><strong>Augment</strong>: build a prompt with selected chunks; add citations.</li>
-          <li><strong>Guardrails</strong>: de-dup, re-rank, length control; evaluate faithfulness.</li>
-        </ul>
-      </section>
-      
-      <!-- EVALUATION -->
-      <section class="section" id="eval">
-        <h2>Evaluation & GPT Case Study</h2>
-        <ul>
-          <li><strong>Language modeling</strong>: Perplexity (lower is better)</li>
-          <li><strong>Generation quality</strong>: BLEU (translation), ROUGE (summarization), exact‑match/F1 (QA)</li>
-          <li><strong>Instruction following</strong>: human evals, preference models, task‑specific scores</li>
-          <li><strong>Latency/Throughput</strong>: tokens/sec, time‑to‑first‑token, memory footprint</li>
-        </ul>
-        <h3>Case Study — Decoder‑only GPT</h3>
-        <ul>
-          <li>Objective: causal LM (next‑token prediction) with <em>masked</em> self‑attention.</li>
-          <li>Serving: KV cache to avoid recomputing past keys/values across turns.</li>
-          <li>Post‑training: SFT on human instructions, preference optimization (RLHF/DPO) for alignment.</li>
-        </ul>
-      </section>
+        T_total = K.size(2)
+        scores = (Q @ K.transpose(-2, -1)) / math.sqrt(self.d_h)
 
-      <!-- CHEAT SHEET -->
-      <section class="section" id="cheatsheet">
-        <h2>Cheat Sheet</h2>
-        <ul>
-          <li>Self‑Attention: $A=\mathrm{softmax}((QK^\top)/\sqrt{d_k}+M)$; Output $=AV$</li>
-          <li>Block order (Pre‑Norm): $x \leftarrow x+\mathrm{MHA}(\mathrm{LN}(x))$; then $x \leftarrow x+\mathrm{FFN}(\mathrm{LN}(x))$</li>
-          <li>Decoder causal mask: forbid $j>i$</li>
-          <li>Common FFN ratio: $d_{ff} \approx 4d_{model}$</li>
-          <li>Optimization: AdamW + warmup → cosine/linear decay; clip grads</li>
-        </ul>
-      </section>
+        # Causal mask when T_new > 1 (prefill); single-token decode attends to all past keys
+        if T_new > 1:
+            mask = torch.triu(
+                torch.ones(T_new, T_total, device=x.device, dtype=torch.bool),
+                diagonal=T_total - T_new + 1,
+            )
+            scores = scores.masked_fill(mask, float("-inf"))
 
-      <!-- REFERENCES -->
-      <section class="section" id="refs">
-        <h2>References</h2>
-        <ol>
-          <li>Vaswani et al. 2017: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></li>
-          <li>Press et al. 2021: Train Short, Test Long (length generalization)</li>
-          <li>Dao et al. 2022: FlashAttention (IO‑aware attention)</li>
-          <li>Beltagy et al. 2020: Longformer; Katharopoulos et al. 2020: Performer; Wang et al. 2020: Linformer</li>
-          <li>Dosovitskiy et al. 2020: Vision Transformer (ViT)</li>
-        </ol>
-      </section>
-    </section>
+        attn = F.softmax(scores, dim=-1)
+        out = (attn @ V).transpose(1, 2).contiguous().view(B, T_new, d)
+        return self.proj(out), (K, V)</code></pre>
+          </div>
+
+          <h3>2. Rotary Position Embedding (RoPE)</h3>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span>rope.py</span>
+              <button class="code-copy-btn" type="button">Copy</button>
+            </div>
+            <pre class="doc-code"><code>import torch
+
+
+def precompute_freqs_cis(head_dim: int, max_seq_len: int, theta: float = 10000.0):
+    freqs = 1.0 / (theta ** (torch.arange(0, head_dim, 2).float() / head_dim))
+    positions = torch.arange(max_seq_len).float()
+    angles = torch.outer(positions, freqs)  # (max_seq_len, head_dim // 2)
+    return torch.polar(torch.ones_like(angles), angles)  # complex64
+
+
+def apply_rope(x: torch.Tensor, freqs_cis: torch.Tensor) -> torch.Tensor:
+    # x: (B, h, T, d_h)
+    x_complex = torch.view_as_complex(x.float().reshape(*x.shape[:-1], -1, 2))
+    freqs = freqs_cis[: x.size(2)].unsqueeze(0).unsqueeze(0)  # (1, 1, T, d_h // 2)
+    x_rotated = torch.view_as_real(x_complex * freqs).flatten(-2)
+    return x_rotated.type_as(x)</code></pre>
+          </div>
+
+          <h3>3. Modern Pre-Norm Transformer Block (RMSNorm + SwiGLU)</h3>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span>modern_block.py</span>
+              <button class="code-copy-btn" type="button">Copy</button>
+            </div>
+            <pre class="doc-code"><code>import torch
+import torch.nn.functional as F
+from torch import nn
+
+
+class RMSNorm(nn.Module):
+    def __init__(self, dim: int, eps: float = 1e-6):
+        super().__init__()
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(dim))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        rms = torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps)
+        return x * rms * self.weight
+
+
+class SwiGLU(nn.Module):
+    def __init__(self, d_model: int, d_ff: int):
+        super().__init__()
+        self.w_gate = nn.Linear(d_model, d_ff, bias=False)
+        self.w_up = nn.Linear(d_model, d_ff, bias=False)
+        self.w_down = nn.Linear(d_ff, d_model, bias=False)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.w_down(F.silu(self.w_gate(x)) * self.w_up(x))
+
+
+class ModernTransformerBlock(nn.Module):
+    def __init__(self, d_model: int = 256, n_heads: int = 4, d_ff: int = 688):
+        super().__init__()
+        self.norm1 = RMSNorm(d_model)
+        self.attn = CausalSelfAttention(d_model, n_heads)
+        self.norm2 = RMSNorm(d_model)
+        self.ffn = SwiGLU(d_model, d_ff)
+
+    def forward(self, x: torch.Tensor, past_kv=None):
+        attn_out, new_kv = self.attn(self.norm1(x), past_kv=past_kv)
+        x = x + attn_out
+        x = x + self.ffn(self.norm2(x))
+        return x, new_kv</code></pre>
+          </div>
+
+          <details class="doc-details">
+            <summary>4. Conceptual BPE Merge Loop</summary>
+            <div class="code-wrap" style="margin-bottom: 0;">
+              <div class="code-header">
+                <span>bpe_sketch.py</span>
+                <button class="code-copy-btn" type="button">Copy</button>
+              </div>
+              <pre class="doc-code"><code># Conceptual BPE merge learning over space-separated token sequences
+vocab = {"l o w": 5, "l o w e r": 2, "n e w e s t": 6}
+for _ in range(num_merges):
+    pair = most_frequent_adjacent_pair(vocab)
+    vocab = merge_pair_across_vocab(vocab, pair)  # 'e s' -> 'es'</code></pre>
+            </div>
+          </details>
+        </section>
+
+        <!-- PART V: MODEL FAMILIES & MATRIX -->
+        <section class="doc-section" id="model-zoo">
+          <div class="doc-section-head">
+            <h2>Part V — Architectural Taxonomy &amp; Model Families</h2>
+            <span class="doc-part-tag">Taxonomy</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Family</th>
+                  <th>Topology</th>
+                  <th>Attention &amp; Norm</th>
+                  <th>Key Architectural Traits</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>GPT Series</td>
+                  <td>Decoder-only</td>
+                  <td>Causal MHA / GQA</td>
+                  <td>Autoregressive CLM; reasoning &amp; instruction alignment via SFT + RL</td>
+                </tr>
+                <tr>
+                  <td>BERT / RoBERTa</td>
+                  <td>Encoder-only</td>
+                  <td>Bidirectional MHA + LayerNorm</td>
+                  <td>MLM pretraining; backbone for dense embeddings &amp; rerankers</td>
+                </tr>
+                <tr>
+                  <td>T5</td>
+                  <td>Encoder-Decoder</td>
+                  <td>Cross-attention + relative bias</td>
+                  <td>Unified text-to-text framing with span-corruption objective</td>
+                </tr>
+                <tr>
+                  <td>LLaMA 3 / 4</td>
+                  <td>Decoder-only</td>
+                  <td>GQA + RMSNorm + RoPE + SwiGLU</td>
+                  <td>Open-weight baseline; large 128k BPE vocab; MoE variants in v4</td>
+                </tr>
+                <tr>
+                  <td>DeepSeek-V3 / R1</td>
+                  <td>Decoder-only (MoE)</td>
+                  <td>MLA + RMSNorm + RoPE</td>
+                  <td>Low-rank KV compression (MLA) + fine-grained MoE + verifiable RL</td>
+                </tr>
+                <tr>
+                  <td>Qwen 2.5 / 3</td>
+                  <td>Decoder-only</td>
+                  <td>GQA + RMSNorm + RoPE + SwiGLU</td>
+                  <td>Dense &amp; MoE open families strong in multilingual, coding &amp; tool use</td>
+                </tr>
+                <tr>
+                  <td>Gemma 2 / 3</td>
+                  <td>Decoder-only</td>
+                  <td>GQA + interleaving local/global</td>
+                  <td>Compact open models; logit soft-capping &amp; multimodal vision encoders</td>
+                </tr>
+                <tr>
+                  <td>Mistral / Mixtral</td>
+                  <td>Decoder-only</td>
+                  <td>GQA / Sliding Window + MoE</td>
+                  <td>Sparse MoE routing (top-2 of 8 experts) for throughput-cost balance</td>
+                </tr>
+                <tr>
+                  <td>ViT</td>
+                  <td>Encoder-only (Vision)</td>
+                  <td>Bidirectional MHA</td>
+                  <td>Splits images into linear patch tokens; multimodal encoder backbone</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- CHEAT SHEET & REFERENCES -->
+        <section class="doc-section" id="cheatsheet">
+          <div class="doc-section-head">
+            <h2>Cheat Sheet &amp; Key Papers</h2>
+            <span class="doc-part-tag">Summary</span>
+          </div>
+          <ul>
+            <li><strong>Attention:</strong> $\mathrm{Attn}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}} + M\right)V$</li>
+            <li><strong>Pre-Norm Block:</strong> $x \leftarrow x + \mathrm{GQA}(\mathrm{RMSNorm}(x))$; then $x \leftarrow x + \mathrm{SwiGLU}(\mathrm{RMSNorm}(x))$</li>
+            <li><strong>RoPE Invariance:</strong> $(R_{\Theta, m} q)^\top (R_{\Theta, n} k) = q^\top R_{\Theta, n-m} k$</li>
+            <li><strong>SwiGLU Width:</strong> $d_{\text{ff}} \approx \frac{8}{3} d_{\text{model}}$ preserves 2-matrix FFN parameter count</li>
+            <li><strong>KV Cache Size:</strong> $2 \cdot L \cdot n \cdot n_{\text{kv}} \cdot d_h \cdot b$ bytes</li>
+          </ul>
+
+          <h3>Primary References</h3>
+          <ol>
+            <li>Vaswani et al. (2017) — <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></li>
+            <li>Su et al. (2021) — <a href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener">RoFormer: Enhanced Transformer with Rotary Position Embedding</a></li>
+            <li>Shazeer (2020) — <a href="https://arxiv.org/abs/2002.05202" target="_blank" rel="noopener">GLU Variants Improve Transformer (SwiGLU)</a></li>
+            <li>Ainslie et al. (2023) — <a href="https://arxiv.org/abs/2305.13245" target="_blank" rel="noopener">GQA: Training Generalized Multi-Query Transformer Models</a></li>
+            <li>Dao et al. (2022) — <a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">FlashAttention: Fast and Memory-Efficient Exact Attention</a></li>
+            <li>Rafailov et al. (2023) — <a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">Direct Preference Optimization (DPO)</a></li>
+            <li>Dosovitskiy et al. (2020) — <a href="https://arxiv.org/abs/2010.11929" target="_blank" rel="noopener">An Image is Worth 16x16 Words (ViT)</a></li>
+          </ol>
+        </section>
+      </div>
+    </div>
   </main>
 
-  <footer class="section" style="text-align:center; padding: 24px 16px;">
-    <p class="small">© <span id="yr"></span> Ashwin Koodathil • Built with math, vibes, and coffee.</p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>© 2026 Ashwin Koodathil · Transformers Study Note</span>
+        <span><a href="../index.html" style="color: #93c5fd;">← Back to Portfolio</a> · <a href="../study_plans/index.html" style="color: #93c5fd;">AI Systems Syllabus →</a></span>
+      </div>
+    </div>
   </footer>
 
   <script>
-    document.getElementById('yr').textContent = new Date().getFullYear();
+    (function () {
+      const toggle = document.getElementById('nav-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (toggle && mobileMenu) {
+        toggle.addEventListener('click', function () {
+          const isOpen = mobileMenu.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      document.querySelectorAll('.code-copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const codeEl = btn.closest('.code-wrap') && btn.closest('.code-wrap').querySelector('code');
+          if (!codeEl || !navigator.clipboard) return;
+          navigator.clipboard.writeText(codeEl.textContent).then(function () {
+            btn.textContent = 'Copied';
+            window.setTimeout(function () {
+              btn.textContent = 'Copy';
+            }, 1600);
+          }).catch(function () {});
+        });
+      });
+
+      const tocLinks = Array.from(document.querySelectorAll('.doc-toc a'));
+      const sections = tocLinks
+        .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const id = '#' + entry.target.id;
+            tocLinks.forEach(function (link) {
+              link.classList.toggle('active', link.getAttribute('href') === id);
+            });
+          });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+        sections.forEach(function (s) { observer.observe(s); });
+      }
+    })();
   </script>
 </body>
 </html>
