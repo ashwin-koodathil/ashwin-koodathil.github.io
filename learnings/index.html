@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17332d" />
   <title>Learning Notes — Ashwin Koodathil</title>
   <meta
     name="description"
@@ -11,12 +12,12 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314171c'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='14' font-weight='700'%3EAK%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317332d'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23efede3' font-family='Georgia,serif' font-size='15' font-weight='700'%3EAK%3C/text%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="../style.css" />
@@ -53,39 +54,42 @@
 
   <main class="doc-main">
     <div class="container">
-      <div class="writing-grid">
-        <a class="writing-card" href="transformers.html">
-          <div>
-            <div class="writing-kind">Study Note · Mathematics &amp; PyTorch</div>
-            <h3>Transformers: A Mathematical Approach</h3>
-            <p>
-              Derivations and reference implementations covering scaled dot-product attention, RoPE,
-              RMSNorm, SwiGLU, GQA/MLA, KV caching, and alignment.
-            </p>
-          </div>
-          <span class="writing-link">Open study note →</span>
-        </a>
-
-        <a class="writing-card" href="../study_plans/index.html">
-          <div>
-            <div class="writing-kind">Syllabus · 24-Week Roadmap</div>
-            <h3>AI Systems Engineering Syllabus</h3>
-            <p>
-              Four-part progression from deep learning foundations and Transformer internals to
-              agentic orchestration, MCP, voice AI, and production evaluation.
-            </p>
-          </div>
-          <span class="writing-link">View syllabus →</span>
-        </a>
-      </div>
+      <ul class="writing-list">
+        <li>
+          <a class="writing-item" href="transformers.html">
+            <span class="writing-kind">Study note</span>
+            <div>
+              <h3>Transformers: a mathematical approach</h3>
+              <p>
+                Derivations and reference implementations covering scaled dot-product attention,
+                RoPE, RMSNorm, SwiGLU, GQA and MLA, KV caching and alignment.
+              </p>
+            </div>
+            <span class="writing-go">Read the note</span>
+          </a>
+        </li>
+        <li>
+          <a class="writing-item" href="../study_plans/index.html">
+            <span class="writing-kind">Syllabus, 24 weeks</span>
+            <div>
+              <h3>AI systems engineering syllabus</h3>
+              <p>
+                A four-part progression from deep learning foundations and Transformer internals
+                to agentic orchestration, MCP, voice AI and production evaluation.
+              </p>
+            </div>
+            <span class="writing-go">View the syllabus</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer is-slim">
     <div class="container">
-      <div class="footer-bottom" style="padding-top: 0;">
+      <div class="footer-bottom">
         <span>© 2026 Ashwin Koodathil</span>
-        <span><a href="../index.html" style="color: #93c5fd;">← Back to Portfolio</a></span>
+        <span><a href="../index.html">← Back to Portfolio</a></span>
       </div>
     </div>
   </footer>
